@@ -11,7 +11,12 @@ for (let n=1; n<=31; n++) {
   const id = String(n).padStart(2,'0')
   const source = preview && existsSync('studio/'+id) ? 'studio/'+id : 'challenges/'+id
   if (!existsSync(source) || (!preview && !available(n,today))) continue
-  lessons[id] = {}
+  const opening = source + '/opening.html'
+  lessons[id] = {
+    title: readFileSync(source + '/title.txt', 'utf8').trim(),
+    opening: existsSync(opening) ? readFileSync(opening, 'utf8') : '',
+    interactive: existsSync(source + '/experiment.js')
+  }
   for (const track of ['user','builder','researcher']) {
     const lesson = readFileSync(source+'/'+track+'.html','utf8')
     lessons[id][track] = lesson

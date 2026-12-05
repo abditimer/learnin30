@@ -1,35 +1,49 @@
-// Each ridge hides the lines behind it, like successive layers of a woodcut.
-export function landscape(canvas) {
+// Three rotating orbits share a centre. Each chapter changes their geometry.
+export function illustrate(canvas, day = 0) {
   const pen = canvas.getContext('2d')
-  function draw(offset) {
-    pen.fillStyle='#f8f6ef'
-    pen.fillRect(0,0,1500,430)
-    pen.fillStyle='#d95229'
-    pen.beginPath()
-    pen.arc(890+offset,135,92,0,2*Math.PI)
-    pen.fill()
-    for(let layer=0;layer<3;layer++){
-      for(let line=0;line<48;line++){
+  pen.scale(3, 3)
+  pen.translate(100, 100)
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  let visible = false
+  let frame
+  let tilt = 0
+
+  function draw(time) {
+    pen.clearRect(-100, -100, 200, 200)
+    const phase = motion.matches ? 0 : time / 9000
+    const count = day ? 9 : 3
+    for (let i = 0; i < count; i++) {
+      const angle = i * Math.PI / count + phase * .18 + tilt + day
+      const minor = day ? 18 + 12 * Math.sin(phase + day) : 34 + 8 * Math.sin(phase)
+      pen.save()
+      pen.rotate(angle)
+      pen.beginPath()
+      pen.ellipse(0, 0, 78, minor, 0, 0, Math.PI * 2)
+      pen.strokeStyle = day ? '#292723ac' : '#282623'
+      pen.lineWidth = day ? .9 : 1.6
+      pen.stroke()
+      if (i < 3) {
+        const t = phase * (i + 1) + i * 2.4 + .4
         pen.beginPath()
-        for(let x=0;x<=1500;x+=3){
-          const t=x/1500
-          const envelope=Math.sin(Math.PI*t)
-          const wave=Math.sin(7*t+layer*2.3+line*.022+offset*.001)
-          const ripple=8*Math.sin(24*t+layer+line*.05)+2*Math.sin(67*t+line*.1)
-          const y=425-envelope*(206-layer*52+wave*93+ripple-line*6)
-          pen.lineTo(x,y)
-        }
-        pen.strokeStyle='#22342c'
-        pen.lineWidth=2.1
-        pen.stroke()
-        pen.lineTo(1500,435)
-        pen.lineTo(0,435)
-        pen.fillStyle='#f8f6ef'
+        pen.arc(78 * Math.cos(t), minor * Math.sin(t), 3.7, 0, Math.PI * 2)
+        pen.fillStyle = '#211f1e'
         pen.fill()
       }
+      pen.restore()
     }
+    if (visible && !motion.matches) frame = requestAnimationFrame(draw)
   }
-  draw(0)
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    canvas.onpointermove=e=>draw(150*(e.offsetX/canvas.clientWidth-.5))
+
+  function refresh() {
+    cancelAnimationFrame(frame)
+    draw(performance.now())
+  }
+  canvas.onpointermove = event => {
+    if (!motion.matches) tilt = (event.offsetX / canvas.clientWidth - .5) * .6
+  }
+  motion.addEventListener('change', refresh)
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    refresh()
+  }).observe(canvas)
 }

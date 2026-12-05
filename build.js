@@ -6,17 +6,18 @@ const out = preview ? 'preview' : 'dist'
 const today = new Date().toISOString().slice(0,10)
 rmSync(out, { recursive:true, force:true })
 cpSync('site', out, {recursive:true})
-const days = []
+const lessons = {}
 for (let n=1; n<=31; n++) {
   const id = String(n).padStart(2,'0')
   const source = preview && existsSync('studio/'+id) ? 'studio/'+id : 'challenges/'+id
   if (!existsSync(source) || (!preview && !available(n,today))) continue
+  lessons[id] = {}
   for (const track of ['user','builder','researcher']) {
     const lesson = readFileSync(source+'/'+track+'.html','utf8')
+    lessons[id][track] = lesson
     if (!lesson.includes('https://')) throw Error('Missing further reading in '+source+'/'+track)
   }
   cpSync(source,out+'/'+id,{recursive:true})
-  days.push(id)
 }
-writeFileSync(out+'/edition.js','export default '+JSON.stringify({preview,days}))
-console.log(out, days.length, 'chapters available')
+writeFileSync(out+'/edition.js','export default '+JSON.stringify({preview,lessons}))
+console.log(out, Object.keys(lessons).length, 'chapters available')

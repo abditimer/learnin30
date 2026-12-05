@@ -8,7 +8,23 @@
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<header><a href="#">Learn in 30</a><a href="https://github.com/abditimer/learnin30">GitHub ↗</a></header>
-<main id="page" tabindex="-1"></main>
-<footer>By Abdi Timer · January 2027</footer>
+<header>
+  <nav aria-label="Reading mode">
+    <button data-mode="user" aria-pressed="true">Everyday User</button>
+    <button data-mode="builder" aria-pressed="false">Builder</button>
+    <button data-mode="researcher" aria-pressed="false">Researcher</button>
+  </nav>
+</header>
+<main>
+  <section class="cover" id="intro">
+    <h1>Learn AI<br>in 30 Days</h1>
+    <p class="subtitle">A January study in artificial intelligence</p>
+    <canvas width="600" height="600" aria-hidden="true"></canvas>
+    <p id="introduction"></p>
+    <p class="credit">Abdi Timer<br>January 2027</p>
+    <a class="down" href="#day-01" aria-label="Scroll to day one">↓</a>
+  </section>
+  <div id="chapters"></div>
+</main>
+<footer><a href="#intro">Back to the beginning</a> · <a href="https://github.com/abditimer/learnin30">GitHub</a></footer>
 </body></html>

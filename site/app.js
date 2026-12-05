@@ -2,9 +2,9 @@ import edition from './edition.js'
 import { illustrate } from './art.js'
 
 const introductions = {
-  user: 'What can you do with artificial intelligence? Try one small experiment each day and turn what you learn into something useful by the end of the week.',
-  builder: 'How does a machine learn? Start with a few lines of code. Each day, build a working experiment and find out where it breaks.',
-  researcher: 'How did we get here? Read one paper each day in January, retrace an experiment and keep a notebook of questions worth pursuing.'
+  user: 'Make something useful with AI. One small project a day.',
+  builder: 'Build with models, tools and agents. Test what works.',
+  researcher: 'Read 31 papers. Try a small experiment with each.'
 }
 
 const chapters = document.querySelector('#chapters')

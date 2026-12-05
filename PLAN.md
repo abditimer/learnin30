@@ -2,22 +2,23 @@
 
 ## What counts as a finished chapter
 
-Start with a question and a concrete example. Explain the underlying idea in plain language. Give each path a task, an example outcome and one optional resource with a reason to open it. Completion is voluntary. No quizzes or scores.
+Open with something the reader can change. Give one short task, a concrete finish line and optional detail for the theory and further reading. Completion is voluntary. No quizzes or scores.
 
-- User, 15–20 minutes. Save something usable today. Show how it contributes to the weekly project. Include a free route and sample inputs.
-- Builder, 30–60 minutes. Ship a runnable experiment with starter files, a reference solution, expected behaviour and a failure case. Alternate small implementations with applications. Identify costs and prerequisites.
-- Researcher, 45–90 minutes. Link the original paper, explain its contribution, suggest sections to prioritise and leave a notebook entry, figure or replication. Include a separate further resource.
+- Everyday User, 15–20 minutes. Make something useful with a free route and sample inputs.
+- Builder, 30–60 minutes. Run an experiment, inspect working source and test a failure case.
+- Researcher, 45–90 minutes. Read one paper, vary one condition and record the evidence.
 
 ## Editorial calendar
 
-| January | Shared theme | User output | Builder work | Research arc |
-| --- | --- | --- | --- | --- |
-| 1–7 | Learning and prediction | Weekly planner assembled from daily plans, meals and lists | Rules, classification, prediction, tokenisation and attention | Turing through early transformers |
-| 8–14 | Language and evidence | Personal study guide with checked sources | Search, prompting, retrieval and evaluation | Embeddings through retrieval and evaluation |
-| 15–21 | Images and sound | Illustrated or narrated story | Image search, generation and transcription | Vision, diffusion and multimodal models |
-| 22–28 | Tools and judgement | Reusable workflow for a recurring task | Tool use, failure testing and model comparison | Reasoning, agents and alignment |
-| 29–30 | Independent project | Test and refine a personal toolkit | Finish and document an application | Adaptation and reasoning |
-| 31 | Showcase | Share a favourite result | Publish a project and limitations | Paper 31 and a synthesis of the month |
+| January | Focus | What to keep |
+| --- | --- | --- |
+| 1–7 | Using models and thinking critically | A personal guide to choosing and briefing a model |
+| 8–14 | Research, documents, voice, images and data | A guide with checked sources |
+| 15–21 | Agents, connected tools and permissions | A reusable skill tested on unfamiliar examples |
+| 22–28 | Writing software, reviewing changes and automating work | A working app and a scheduled workflow |
+| 29–31 | Delegation, evaluation and reflection | A finished project with a before-and-after comparison |
+
+Keep individual chapter drafts private until release. Recheck current model reports and tool access before publishing. Pair lab claims with a practical test and an independent source where possible.
 
 ## December milestones
 

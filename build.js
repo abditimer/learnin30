@@ -1,0 +1,22 @@
+import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { available } from './calendar.js'
+
+const preview = process.argv.includes('--preview')
+const out = preview ? 'preview' : 'dist'
+const today = new Date().toISOString().slice(0,10)
+rmSync(out, { recursive:true, force:true })
+cpSync('site', out, {recursive:true})
+const days = []
+for (let n=1; n<=31; n++) {
+  const id = String(n).padStart(2,'0')
+  const source = preview && existsSync('studio/'+id) ? 'studio/'+id : 'challenges/'+id
+  if (!existsSync(source) || (!preview && !available(n,today))) continue
+  for (const track of ['user','builder','researcher']) {
+    const lesson = readFileSync(source+'/'+track+'.html','utf8')
+    if (!lesson.includes('https://')) throw Error('Missing further reading in '+source+'/'+track)
+  }
+  cpSync(source,out+'/'+id,{recursive:true})
+  days.push(id)
+}
+writeFileSync(out+'/edition.js','export default '+JSON.stringify({preview,days}))
+console.log(out, days.length, 'chapters available')

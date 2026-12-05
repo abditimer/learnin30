@@ -1,0 +1,17 @@
+# Learn AI in 30 Days
+
+Starting 1 January 2027, explore one idea each day with Abdi Timer.
+
+- **The User** makes something useful with everyday AI tools. Each week builds towards a finished project.
+- **The Builder** writes code, runs experiments and compares implementations.
+- **The Researcher** reads 31 papers and keeps a research notebook.
+
+Every chapter pairs a short explanation with something to make and one optional article, video or book. January 31 is a showcase and the final paper.
+
+## Run locally
+
+With Node 22 and Python 3 installed, run `npm start` and open http://127.0.0.1:4173. Run `npm test` for calendar checks. No dependencies or account are required.
+
+The public edition starts with the cover and chapter index. Released challenges belong in `challenges/DD/` with user.html, builder.html, researcher.html and any supporting files. Use trusted, reviewed HTML fragments. Link assets relative to the site root using the day directory. Run `npm run build` to generate dist for static hosting. Rebuild after each release. Progress stays in this browser.
+
+See [the January plan](PLAN.md). Code is [MIT licensed](LICENSE). Original lessons are [CC BY 4.0](LICENSE-content). Linked works belong to their authors.

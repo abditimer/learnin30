@@ -1,0 +1,43 @@
+* {box-sizing:border-box}
+body {margin:0;background:#f8f6ef;color:#202620;font:19px/1.55 Georgia,serif}
+header,footer,.meta,button,small,nav,summary {font:14px/1.55 system-ui,sans-serif}
+header {display:flex;justify-content:space-between;padding:24px 5vw}
+header a:first-child {font:bold 21px Georgia}
+a {color:inherit;text-underline-offset:4px}
+header a,nav a,.row {text-decoration:none}
+a:hover,button:hover,summary:hover {color:#a63b18;text-decoration:underline}
+:focus-visible {outline:2px solid #ab401e;outline-offset:4px}
+main {max-width:790px;margin:4vh auto;padding:0 24px;outline:none}
+.cover,footer {text-align:center}
+.meta {font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:#954121}
+h1,h2 {font-weight:400;line-height:1.06;letter-spacing:-.045em}
+h1 {font-size:clamp(45px,7vw,80px);margin:17px 0}
+h2 {font-size:34px;margin:38px 0 14px}
+.cover p {max-width:510px;margin:16px auto}
+canvas {width:100%;display:block;margin:15px auto 28px}
+.paths {display:grid;gap:0;grid-template-columns:repeat(3,1fr);border-block:1px solid #aaa99d;padding:18px 0}
+.paths a {padding:6px 15px;font-size:26px;text-decoration:none}
+.paths a+a {border-left:1px solid #ccc9bc}
+small {display:block;color:#53584f}
+footer {padding:18px;color:#66695f}
+nav {display:flex;gap:17px;flex-wrap:wrap;margin-bottom:32px}
+[aria-current] {color:#a43d19;text-decoration:underline}
+.row {display:flex;align-items:baseline;gap:18px;border-bottom:1px solid #d5d2c7;padding:13px 0}
+.row small:last-child {margin-left:auto}
+.locked {color:#686b62}
+article {max-width:630px;margin:auto}
+button,summary {cursor:pointer}
+button {background:transparent;border:1px solid;padding:10px 18px;color:inherit}
+blockquote,pre {margin:18px 0;padding:18px;background:#edeae0;overflow:auto}
+pre {font-size:15px}
+@media(max-width:640px){
+.paths {grid-template-columns:1fr;padding:0}
+.paths a {padding:13px 0}
+.paths a+a {border:0;border-top:1px solid #ccc9bc}
+main {margin:22px auto}
+.row {gap:10px;font-size:17px}
+.row small:last-child {white-space:nowrap}
+}
+main:focus {outline:none}
+h1 {text-wrap:balance}
+.paths a {font-family:Georgia,serif}

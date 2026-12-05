@@ -11,8 +11,15 @@ for (let n=1; n<=31; n++) {
   const id = String(n).padStart(2,'0')
   const source = preview && existsSync('studio/'+id) ? 'studio/'+id : 'challenges/'+id
   if (!existsSync(source) || (!preview && !available(n,today))) continue
+  // Planning folders contain only a guide until the lesson is written.
+  if (preview && !existsSync(source + '/title.txt')) continue
+  const guide = JSON.parse(readFileSync(source + '/guide.json', 'utf8'))
+  for (const field of ['summary', 'challenge', 'online', 'local', 'paid']) {
+    if (!guide[field]?.trim()) throw Error('Missing ' + field + ' for day ' + id)
+  }
   const opening = source + '/opening.html'
   lessons[id] = {
+    guide,
     title: readFileSync(source + '/title.txt', 'utf8').trim(),
     opening: existsSync(opening) ? readFileSync(opening, 'utf8') : '',
     interactive: existsSync(source + '/experiment.js')

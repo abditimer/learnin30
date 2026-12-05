@@ -1,3 +1,4 @@
+import { addBrief } from './brief.js'
 import edition from './edition.js'
 import { illustrate } from './art.js'
 
@@ -25,6 +26,7 @@ for (const id of Object.keys(edition.lessons).sort()) {
     <div class="lesson"></div>
     <button class="complete"></button>`
   article.querySelector('h2').textContent = lesson.title
+  addBrief(article, id, lesson, !edition.preview)
   chapters.append(article)
   if (lesson.interactive) import('./' + id + '/experiment.js')
 
@@ -96,6 +98,7 @@ function updateMargin() {
   active?.removeAttribute('aria-current')
   active = link
   active.setAttribute('aria-current', 'location')
+  document.querySelector('.tools-link').href = 'tools.html' + (active.hash === '#intro' ? '' : active.hash)
   margin.scrollTop = active.offsetTop - margin.clientHeight / 2
   margin.scrollLeft = active.offsetLeft - margin.clientWidth / 2
 }

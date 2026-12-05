@@ -12,10 +12,10 @@ Open with something the reader can change. Give one short task, a concrete finis
 
 | January | Focus | What to keep |
 | --- | --- | --- |
-| 1–7 | Using models and thinking critically | A personal guide to choosing and briefing a model |
-| 8–14 | Research, documents, voice, images and data | A guide with checked sources |
-| 15–21 | Agents, connected tools and permissions | A reusable skill tested on unfamiliar examples |
-| 22–28 | Writing software, reviewing changes and automating work | A working app and a scheduled workflow |
+| 1–7 | Inference, training, alignment and reasoning | A first app and a comparison of model behaviour |
+| 8–14 | Providers, research, documents, voice and video | A source-backed brief and an edited clip |
+| 15–21 | Local and always-on agents, connectors and skills | A reusable skill tested on unfamiliar examples |
+| 22–28 | Coding, multi-agent systems, automation and recursive self-improvement | A working app and a scheduled workflow |
 | 29–31 | Delegation, evaluation and reflection | A finished project with a before-and-after comparison |
 
 Keep individual chapter drafts private until release. Recheck current model reports and tool access before publishing. Pair lab claims with a practical test and an independent source where possible.

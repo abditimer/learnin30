@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which AI tool should I use? · Learn AI in 30 Days</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="guide">
+<a href="./" id="return">← Return to the book</a>
+<p class="imprint">A reader’s guide</p>
+<h1>Which tool <em>should I use?</em></h1>
+<p>Just starting? Open a free chat. Choose another route when you need a particular tool, more capacity or control over your files.</p>
+<table>
+<caption>Choose by task</caption>
+<thead><tr><th>What you need</th><th>Free route</th><th>Paid route</th></tr></thead>
+<tbody>
+<tr><th scope="row">Chat online</th><td><a href="https://chatgpt.com/">ChatGPT</a> or <a href="https://claude.ai/">Claude</a> Free</td><td><a href="https://chatgpt.com/pricing/">ChatGPT Plus</a> or <a href="https://claude.com/pricing">Claude Pro</a> for higher limits</td></tr>
+<tr><th scope="row">Run a model locally</th><td><a href="https://ollama.com/">Ollama</a> or <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> with compatible open weights</td><td>Upgrade your own hardware for larger models</td></tr>
+<tr><th scope="row">Call an open model online</th><td><a href="https://huggingface.co/docs/inference-providers/pricing">Hugging Face credits</a> or <a href="https://console.groq.com/docs/billing-faqs">Groq free tier</a>, within limits</td><td>Metered provider calls or <a href="https://ollama.com/pricing">Ollama Cloud</a></td></tr>
+<tr><th scope="row">Write code or edit video</th><td>Free chat and a local editor, or <a href="https://opencode.ai/">OpenCode</a> with a capable local model</td><td><a href="https://claude.com/product/claude-code">Claude Code</a> or <a href="https://developers.openai.com/codex/">Codex</a> with eligible access</td></tr>
+<tr><th scope="row">Keep an agent running online</th><td><a href="https://muse.ai/">Meta Muse</a> where available</td><td><a href="https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/">Muse subscription</a> for more usage, or <a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt">ChatGPT Tasks</a> for scheduled work on supported plans</td></tr>
+<tr><th scope="row">Host your own agent</th><td><a href="https://docs.openclaw.ai/gateway/local-models">OpenClaw + Ollama</a> on a computer you own</td><td>Dedicated hardware, a rented server or a paid model API</td></tr>
+</tbody></table>
+<h2>What changes between routes?</h2>
+<details><summary>Model, provider, app or agent?</summary><p>A model generates an answer. A provider runs it. An app gives you an interface. An agent can use tools, observe results and decide what to do next. The same model can behave differently when the app gives it different instructions or tools.</p></details>
+<details><summary>What does free cover?</summary><p>Online plans can cap requests, uploads, tools and model choice. API billing is often separate from a chat subscription. Local use needs enough memory, storage and electricity. Check the linked plans for your region. Meta lists Muse for adults in the UK.</p></details>
+<details><summary>Open source, open weights and private use</summary><p>Open weights let you obtain model parameters under a licence. Training data, code and rights vary. <a href="https://allenai.org/olmo">Ai2’s Olmo</a> is an example with published training materials. Check each model’s licence and hardware requirements.</p><p>For a private run, download the model first, select local inference, disable cloud fallbacks and external tools, and test offline with a sample file. A hosted provider receives the inputs you send it, even when the weights are open.</p></details>
+<details><summary>How do I start on my own machine?</summary>
+<ol>
+<li>Install Ollama. Pick a model that fits your memory. For a first text conversation, try <a href="https://ollama.com/library/qwen3">Qwen3</a> with <code>ollama run qwen3:4b</code>.</li>
+<li>For an agent, choose a tool-capable model suited to your hardware and follow the <a href="https://docs.openclaw.ai/gateway/local-models">OpenClaw local setup</a>. Small chat models can struggle with tool calls.</li>
+<li>Start with a sample folder and read-only access. Keep the gateway on your machine, inspect enabled tools and test offline before using personal files. <a href="https://docs.openclaw.ai/gateway/security">OpenClaw permissions</a></li>
+</ol></details>
+<details><summary>How does an always-on agent work?</summary><p>A service waits for an event or scheduled time. It loads saved context, calls a model when needed, uses permitted tools and records the result. A local host must stay awake. Start with a private draft, inspect the activity log and practise stopping the task. Each product implements this differently.</p></details>
+<details><summary>Can I do the coding and video days for free?</summary><p>Ask a free chat for a file or an edit command. Review and run it locally. A coding agent can perform those steps with your permission. For video, work on a copy with <a href="https://ffmpeg.org/">FFmpeg</a> or check the licence for <a href="https://www.remotion.dev/docs/agents/">Remotion</a> before rendering.</p></details>
+<p class="review">Access checked 5 December 2026. Follow the provider links for current limits.</p>
+</main>
+<script>
+if (/^#day-\d\d$/.test(location.hash)) document.querySelector('#return').href = './' + location.hash
+</script>
+</body></html>

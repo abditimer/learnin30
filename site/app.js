@@ -2,10 +2,22 @@ import { addBrief } from './brief.js'
 import edition from './edition.js'
 import { illustrate } from './art.js'
 
-const introductions = {
-  user: 'Make something useful with AI. One small project a day.',
-  builder: 'Build with models, tools and agents. Test what works.',
-  researcher: 'Read 31 papers. Try a small experiment with each.'
+const tracks = {
+  user: {
+    audience: 'New to AI',
+    time: '5–15 min',
+    outcome: 'Try everyday AI tools. Make a timer, a calendar and a short film you can keep.'
+  },
+  builder: {
+    audience: 'Developers and data scientists',
+    time: '20–45 min',
+    outcome: 'Build a model playground and a personal agent. Stretch goals take each project further.'
+  },
+  researcher: {
+    audience: 'Curious about the theory',
+    time: '30–90 min',
+    outcome: 'Read 31 papers. Test one idea from each and collect your findings in a research notebook.'
+  }
 }
 
 const chapters = document.querySelector('#chapters')
@@ -13,7 +25,26 @@ const margin = document.querySelector('.margin')
 const buttons = document.querySelectorAll('[data-mode]')
 const legacy = location.hash.match(/^#(user|builder|researcher)(?:\/(\d\d))?$/)
 const saved = legacy?.[1] || localStorage.getItem('2027/mode')
-let mode = Object.hasOwn(introductions, saved) ? saved : 'user'
+let mode = Object.hasOwn(tracks, saved) ? saved : 'user'
+
+const comparison = document.querySelector('.tracks')
+for (const button of buttons) {
+  const track = tracks[button.dataset.mode]
+  const option = button.cloneNode(true)
+  option.removeAttribute('data-mode')
+  option.removeAttribute('aria-pressed')
+  const audience = document.createElement('small')
+  audience.textContent = track.audience + ' · ' + track.time + ' a day'
+  const outcome = document.createElement('span')
+  outcome.textContent = track.outcome
+  option.append(audience, outcome)
+  option.onclick = () => {
+    button.click()
+    comparison.parentElement.open = false
+    document.querySelector('.compare summary').focus({preventScroll:true})
+  }
+  comparison.append(option)
+}
 
 illustrate(document.querySelector('canvas'))
 for (const id of Object.keys(edition.lessons).sort()) {
@@ -68,7 +99,9 @@ function showProgress(article) {
 
 function displayMode() {
   localStorage.setItem('2027/mode', mode)
-  document.querySelector('#introduction').textContent = introductions[mode]
+  const track = tracks[mode]
+  document.querySelector('.audience').textContent = track.audience + ' · ' + track.time + ' a day'
+  document.querySelector('.outcome').textContent = track.outcome
   for (const button of buttons) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode))
   }

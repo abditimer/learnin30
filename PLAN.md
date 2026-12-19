@@ -4,8 +4,8 @@
 
 Open with something the reader can change. Give one short task, a concrete finish line and optional detail for the theory and further reading. Completion is voluntary. No quizzes or scores.
 
-- Everyday User, 15–20 minutes. Make something useful with a free route and sample inputs.
-- Builder, 30–60 minutes. Run an experiment, inspect working source and test a failure case.
+- Everyday User, 5–15 minutes. Make something useful with a free route and sample inputs.
+- Builder, 20–45 minutes. Run an experiment, inspect working source and test a failure case.
 - Researcher, 45–90 minutes. Read one paper, vary one condition and record the evidence.
 
 ## Editorial calendar

@@ -2,6 +2,8 @@ import { picker } from './tools.js'
 import { addBrief, addRoutes } from './brief.js'
 import edition from './edition.js'
 import { illustrate } from './art.js'
+import { plateHTML } from './plates.js'
+import './paper.js'
 
 // Refresh a restored book when the reader changed tools on the Info page.
 window.addEventListener('pageshow', event => {
@@ -69,6 +71,7 @@ for (const id of Object.keys(edition.lessons).sort()) {
   article.id = 'day-' + id
   article.dataset.day = id
   article.innerHTML = `<p class="day">Day ${id}</p><h2></h2>
+    ${plateHTML(id)}
     <div class="project" hidden></div>
     <div class="lesson"></div>
     <div class="discussion"></div>

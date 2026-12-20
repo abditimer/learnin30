@@ -48,4 +48,4 @@ The site provides copyable posts for X and LinkedIn, plus a link to Abdi’s Lin
 
 See [the January plan](PLAN.md). Code is [MIT licensed](LICENSE). Original lessons are [CC BY 4.0](LICENSE-content). Linked works belong to their authors.
 
-For parallel work, see [agent assignments and contribution rules](AGENTS.md).
+Visual rules, including the paper-cut headings and daily plates, are in [DESIGN.md](DESIGN.md). For parallel work, see [agent assignments and contribution rules](AGENTS.md).

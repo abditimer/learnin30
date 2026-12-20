@@ -22,7 +22,7 @@ Example assignment for a single day
 | Lane | Owns | Coordinate with |
 | --- | --- | --- |
 | Operations for Abdi | Approval checklist, release calendar, admin tools, hosting, recovery, social drafts and release verification | Abdi controls approval and publication. Keep credentials, private tooling and draft status outside the public site. |
-| Site design | Full experience from cover through navigation, chapters, progress, tools and mobile layouts in `site/` | Agree on shared HTML, CSS, art and interaction files with setup and platform owners. Check keyboard use, focus, contrast and narrow screens. |
+| Site design | Full experience from cover through navigation, chapters, progress, tools and mobile layouts in `site/`. Follow [DESIGN.md](DESIGN.md): Folio tokens, paper-cut type and one plate per day | Agree on shared HTML, CSS, art and interaction files with setup and platform owners. Check keyboard use, focus, contrast, narrow screens, night edition and reduced motion. |
 | Daily content | Private `studio/01/` through `studio/31/`, one day editor per day | Agree on the project, paper and story before writers start. Coordinate recurring projects across days. |
 | Setup and tooling | Getting started, project logs, GitHub walkthroughs, tool choices and `site/tools.html` and `site/tools.js` | Test with a first-time reader. Coordinate shared styles and saved preferences with design. |
 | Platform and integration | `build.js`, `calendar.js`, tests, edition format, routing and browser storage in `site/app.js` | Agree on file formats and compatibility with content, design and operations before changing them. |

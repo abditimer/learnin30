@@ -3,6 +3,7 @@ export function illustrate(canvas) {
   const ink = canvas.getContext('2d')
   ink.scale(2, 2)
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  const still = () => motion.matches || document.documentElement.dataset.motion === 'reduce'
   let visible = false
   let frame
   let target = 0
@@ -10,9 +11,11 @@ export function illustrate(canvas) {
 
   function draw(time) {
     lean += (target - lean) * .045
-    const drift = motion.matches ? 0 : Math.sin(time / 3200) * .12 + lean
+    const drift = still() ? 0 : Math.sin(time / 3200) * .12 + lean
     ink.clearRect(0, 0, 600, 300)
-    ink.fillStyle = '#c34b2d'
+    const colour = name => getComputedStyle(canvas).getPropertyValue(name).trim()
+    const line = colour('--ink')
+    ink.fillStyle = colour('--ember')
     ink.beginPath()
     ink.arc(300 + drift * 35, 53, 21, 0, Math.PI * 2)
     ink.fill()
@@ -31,13 +34,15 @@ export function illustrate(canvas) {
         ink.moveTo(0, 0)
         ink.bezierCurveTo(20 + 80*t, -51 - 101*(1-t), x-70, y-17+75*t, x, y)
         ink.bezierCurveTo(x-42, y+95-51*t, 85+36*t, -63+92*t+32*lift, 0, 0)
-        ink.strokeStyle = 'rgba(32,47,81,.84)'
+        ink.strokeStyle = line
+        ink.globalAlpha = .84
         ink.lineWidth = .85
         ink.stroke()
+        ink.globalAlpha = 1
       }
       ink.restore()
     }
-    if (visible && !motion.matches) frame = requestAnimationFrame(draw)
+    if (visible && !still()) frame = requestAnimationFrame(draw)
   }
 
   function refresh() {
@@ -49,6 +54,8 @@ export function illustrate(canvas) {
   }
   canvas.onpointerleave = () => { target = 0 }
   motion.addEventListener('change', refresh)
+  document.addEventListener('themechange', refresh)
+  document.addEventListener('motionchange', refresh)
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting
     refresh()

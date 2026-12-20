@@ -11,14 +11,30 @@
 }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
-:root { --paper:#fbfaf5; --ink:#1d2940; --accent:#ae4125; --rule:#d7d4c9 }
+:root {
+  color-scheme: light;
+  --paper:#f8f6ef; --vellum:#ebe7db; --ink:#26251f; --muted:#68655b;
+  --clay:#a6442a; --ember:#c75b38; --sage:#717e68;
+  --rule:color-mix(in srgb,var(--ink) 22%,transparent);
+  --accent:var(--clay);
+  --serif:Cormorant,'Newsreader',Georgia,serif;
+  --sans:system-ui,'DM Sans',Arial,sans-serif;
+  --radius:.65rem;
+  --ease:cubic-bezier(.22,.76,.24,1);
+  --enter:850ms; --step:95ms;
+}
+:root[data-theme=night] {
+  color-scheme: dark;
+  --paper:#20211d; --vellum:#32332c; --ink:#f4efdf; --muted:#bdb9ab;
+  --clay:#f6a181; --ember:#ef8864; --sage:#a1b299;
+}
 html { scroll-padding-top: 78px }
-body { margin:0; background:var(--paper); color:var(--ink); font:23px/1.5 Cormorant, Georgia, serif }
+body { margin:0; background:var(--paper); color:var(--ink); font:23px/1.5 var(--serif) }
 header { position:sticky; top:0; z-index:2; background:var(--paper) }
 header nav { display:flex; justify-content:center; gap:clamp(16px,4vw,52px); height:68px }
 button, a { color:inherit; text-underline-offset:.22em }
 button { border:0; background:transparent; cursor:pointer; padding:0; font:inherit }
-header button { font-size:clamp(17px,2vw,20px); color:#565a60 }
+header button { font-size:clamp(17px,2vw,20px); color:var(--muted) }
 header button[aria-pressed=true] { color:var(--ink); text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:8px }
 button:hover, a:hover, summary:hover { color:var(--accent) }
 :focus-visible { outline:2px solid var(--accent); outline-offset:4px }
@@ -56,7 +72,7 @@ article p,details { margin:1em 0 }
 h3 { font-size:34px; line-height:1.15; margin-top:1.5em; letter-spacing:-.02em }
 blockquote { margin:1.5em 0; padding-left:1em; border-left:2px solid var(--accent); font-style:italic }
 pre,code { font-size:16px }
-pre { overflow:auto; padding:1em; background:#efede5 }
+pre { overflow:auto; padding:1em; background:var(--vellum) }
 summary { cursor:pointer; font-style:italic }
 .complete { display:block; margin:48px auto 0; border-bottom:1px solid var(--accent); padding:8px 0 }
 footer { text-align:center; padding:44px 0; font-size:19px }
@@ -66,8 +82,8 @@ footer { text-align:center; padding:44px 0; font-size:19px }
 .lead { text-align:center; text-wrap:balance; margin:0 auto 22px }
 .experiment { margin:12px 0; padding:18px 0 }
 .experiment details { margin:10px 0; font-size:20px }
-.action { background:var(--ink); color:white; padding:11px 18px; font:15px system-ui,sans-serif }
-.action:hover { background:var(--accent); color:white }
+.action { background:var(--ink); color:var(--paper); padding:11px 18px; font:15px system-ui,sans-serif }
+.action:hover { background:var(--accent); color:var(--paper) }
 .experiment [role=status] { font:14px system-ui,sans-serif; margin-left:8px }
 .lesson ol { padding-left:1.3em }
 .lesson li { padding-left:.25em; margin:.45em 0 }
@@ -92,7 +108,7 @@ footer { text-align:center; padding:44px 0; font-size:19px }
 }
 .choices { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px }
 .choices button { font:15px system-ui,sans-serif; padding:9px 12px; border:1px solid var(--rule); border-radius:4px }
-.choices button[aria-pressed=true] { color:var(--accent); border-color:currentColor; background:#fff4ec }
+.choices button[aria-pressed=true] { color:var(--accent); border-color:currentColor; background:color-mix(in srgb,var(--clay) 12%,var(--paper)) }
 .tools-link { font-size:18px }
 .brief { margin:24px auto; padding:18px 0; border-block:1px solid var(--rule) }
 .brief h3,.routes dt,.guide caption {
@@ -103,7 +119,7 @@ footer { text-align:center; padding:44px 0; font-size:19px }
 .copy-options { display:flex; gap:20px }
 .copy-options button,.brief small { font:14px/1.5 system-ui,sans-serif }
 .copy-options button { text-decoration:underline; padding:9px 0 }
-.brief textarea { width:100%; min-height:9em; font:16px/1.4 system-ui }
+.brief textarea { width:100%; min-height:9em; font:16px/1.4 system-ui; color:inherit; background:var(--vellum); border:1px solid var(--rule) }
 .routes { margin:6px 0 0; font-size:20px }
 .routes dd { margin:3px 0 15px }
 .guide { width:min(850px,91%); margin:32px auto 82px }
@@ -192,7 +208,7 @@ header button[aria-pressed=true] svg { color:var(--accent) }
 
 .days span {
   display:block; width:76px; text-align:center; border-right:1px solid var(--rule);
-  font-size:21px; line-height:44px; color:#807c73;
+  font-size:21px; line-height:44px; color:var(--muted);
 }
 .days .number:is(:hover,:focus-visible)::before { content:'Day '; font-style:italic }
 .days span.number { cursor:default }
@@ -202,7 +218,7 @@ body:has(.dock:not([hidden])) { padding-bottom:calc(96px + env(safe-area-inset-b
   position:fixed; z-index:3; bottom:calc(16px + env(safe-area-inset-bottom)); left:50%;
   transform:translateX(-50%); display:flex; align-items:center; width:max-content;
   padding:14px 24px; border:1px solid var(--rule); border-radius:36px;
-  background:var(--paper); box-shadow:0 6px 24px #1d294014,0 2px 5px #1d294008;
+  background:var(--paper); box-shadow:0 6px 24px color-mix(in srgb,var(--ink) 9%,transparent),0 2px 5px color-mix(in srgb,var(--ink) 5%,transparent);
 }
 .budget {
   display:flex; align-items:center; gap:12px; font:14px/1.4 system-ui,sans-serif;
@@ -211,7 +227,7 @@ body:has(.dock:not([hidden])) { padding-bottom:calc(96px + env(safe-area-inset-b
 .budget label { font-weight:500 }
 .dial {
   position:relative; width:110px; height:32px; border-radius:30px;
-  background:radial-gradient(circle,#878478 2px,transparent 2.5px) center / 37px 100% repeat-x,#ebe9df;
+  background:radial-gradient(circle,var(--muted) 2px,transparent 2.5px) center / 37px 100% repeat-x,var(--vellum);
   box-shadow:inset 0 0 0 1px var(--rule);
 }
 #budget { position:absolute; inset:-6px 4px; width:102px; height:44px; margin:0; opacity:0; cursor:grab }
@@ -220,7 +236,7 @@ body:has(.dock:not([hidden])) { padding-bottom:calc(96px + env(safe-area-inset-b
 .knob {
   position:absolute; top:4px; left:6px; width:24px; height:24px; pointer-events:none;
   border-radius:50%; background:var(--accent); border:2px solid var(--paper);
-  box-shadow:0 1px 4px #33211445; transform:translateX(calc(37px * var(--stop,0)));
+  box-shadow:0 1px 4px color-mix(in srgb,var(--ink) 27%,transparent); transform:translateX(calc(37px * var(--stop,0)));
 }
 .level { width:54px; text-align:left }
 .pounds { width:70px; text-align:left; color:var(--accent); font-weight:600 }
@@ -270,4 +286,106 @@ body:has(.dock:not([hidden])) { padding-bottom:calc(96px + env(safe-area-inset-b
   .cover h1 { margin:8px 0 }
   canvas { width:min(400px,35vh,68vw); margin:1vh auto }
   .down,.launch { margin-top:1vh }
+}
+
+/* ── Paper-cut ───────────────────────────────────────────────────────────────
+   Words fold open from a crease, plates build up layer by layer, passages
+   deepen word by word. JavaScript only writes --p (0 to 1); all of the motion is
+   declared here, so a missing --p or reduced motion shows everything finished. */
+.cw {
+  --wp: clamp(0, calc((var(--p,1) * (var(--n,1) + 2) - var(--i,0)) / 2), 1);
+  --e: calc(var(--wp) * var(--wp) * (3 - 2 * var(--wp)));
+  position:relative; display:inline-block; white-space:nowrap; perspective:700px;
+  filter:drop-shadow(0 calc(.012em + (1 - var(--e)) * .16em) calc(.012em + (1 - var(--e)) * .1em) color-mix(in srgb,var(--ink) 30%,transparent));
+}
+.cw .t, .cw .b {
+  display:inline-block; backface-visibility:hidden; transform-origin:50% 50%;
+  filter:brightness(calc(.55 + .45 * var(--e)));
+}
+.cw .t {
+  clip-path:inset(-.3em -.3em 50% -.3em);
+  transform:translateY(calc((1 - var(--e)) * .25em)) rotateX(calc((1 - var(--e)) * 92deg));
+}
+.cw .b {
+  position:absolute; left:0; top:0; user-select:none; -webkit-user-select:none;
+  clip-path:inset(50% -.3em -.3em -.3em);
+  transform:translateY(calc((1 - var(--e)) * .25em)) rotateX(calc((1 - var(--e)) * -92deg));
+}
+.cover h1 .cw :is(.t,.b), article h2 .cw :is(.t,.b) {
+  text-shadow:.028em .034em 0 color-mix(in srgb,var(--ember) 30%,var(--paper));
+}
+.cover h1 em, .guide h1 em { color:var(--clay) }
+.rw {
+  --wp: clamp(0, calc((var(--p,1) * (var(--n,1) + 3) - var(--i,0)) / 3), 1);
+  color:color-mix(in srgb,var(--ink) calc(24% + 76% * var(--wp)),var(--paper));
+}
+
+[data-reveal] {
+  opacity:0; translate:0 27px;
+  transition:opacity var(--enter) var(--ease) var(--delay,0ms), translate var(--enter) var(--ease) var(--delay,0ms);
+}
+[data-reveal].in { opacity:1; translate:0 0 }
+
+/* Plates: a shadow box of stacked paper, one design for each day. */
+.plate {
+  --pw:min(940px,calc(100vw - 320px));
+  width:var(--pw); margin:30px 0 40px calc(50% - var(--pw) / 2); position:relative;
+}
+.plate .frame {
+  position:relative; aspect-ratio:800/340; overflow:hidden; border-radius:var(--radius);
+  background:var(--vellum);
+  box-shadow:inset 0 0 0 1px var(--rule), 0 18px 40px -22px color-mix(in srgb,var(--ink) 45%,transparent);
+}
+.plate svg { position:absolute; inset:0; width:100%; height:100% }
+.art .l {
+  --lp:clamp(0, calc((var(--p,1) * (var(--n) + 1.5) - var(--k)) / 1.5), 1);
+  opacity:clamp(0, calc(var(--lp) * 6), 1);
+  translate:0 calc((1 - var(--lp)) * 46px);
+  transform:translateY(calc(var(--par,0) * (var(--k) + 1) / var(--n) * 26px));
+  transform-box:view-box; transform-origin:var(--ox,50%) var(--oy,50%);
+}
+.art .l.t path { stroke-dasharray:1 1; stroke-dashoffset:calc(1 - var(--lp)) }
+/* Each design enters its own way. */
+[data-plate=contour] .l { scale:calc(.78 + .22 * var(--lp)) }
+[data-plate=petals] .l { rotate:calc((1 - var(--lp)) * -28deg); scale:calc(.5 + .5 * var(--lp)) }
+[data-plate=orbits] .l { rotate:calc((1 - var(--lp)) * 70deg) }
+[data-plate=shell] .l { rotate:calc((1 - var(--lp)) * 40deg); scale:calc(.4 + .6 * var(--lp)) }
+[data-plate=fan] .l { rotate:calc((1 - var(--lp)) * 14deg) }
+[data-plate=waves] .l { translate:calc((1 - var(--lp)) * (var(--k) - 2.5) * 70px) calc((1 - var(--lp)) * 30px) }
+[data-plate=stars] .l { scale:calc(.2 + .8 * var(--lp)) }
+[data-plate=folds] .l { scale:calc(1.12 - .12 * var(--lp)) }
+.plate .numeral {
+  position:absolute; left:3.5%; bottom:-.05em; pointer-events:none;
+  font:italic 400 clamp(72px,14vw,170px)/.8 var(--serif); letter-spacing:-.04em; color:var(--paper);
+}
+:root[data-theme=night] .plate .numeral { color:var(--ink) }
+.plate .numeral .cw :is(.t,.b) { text-shadow:.035em .04em 0 rgb(20 19 14 / .72) }
+.plate figcaption {
+  margin-top:10px; font:12px/1.6 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+}
+
+/* Reader preferences. */
+.prefs { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:20px }
+.prefs button {
+  min-height:44px; padding:0 16px; border:1px solid var(--rule); border-radius:var(--radius);
+  font:15px/1 var(--sans);
+}
+.prefs button[aria-pressed=true] { background:var(--ink); color:var(--paper); font-weight:600; border-color:var(--ink) }
+.prefs button:disabled { cursor:default; color:var(--muted) }
+.prefs button[aria-pressed=true]:disabled { color:var(--paper) }
+
+@media(max-width:820px) {
+  .plate { --pw:94vw }
+  .plate .frame { aspect-ratio:800/470 }
+}
+/* Reduced motion, from the system or the reader's own toggle: finished compositions at once. */
+html[data-motion=reduce] :is(.cut,.read,.plate) { --p:1 !important }
+html[data-motion=reduce] [data-reveal] { opacity:1; translate:none; transition:none }
+@media(prefers-reduced-motion:reduce) {
+  [data-reveal] { opacity:1; translate:none; transition:none }
+  :is(.cut,.read,.plate) { --p:1 !important }
+}
+@media print {
+  [data-reveal] { opacity:1; translate:none }
+  :is(.cut,.read,.plate) { --p:1 !important }
 }

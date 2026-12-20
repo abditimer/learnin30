@@ -12,22 +12,15 @@ export function socialPosts(id, title, guide, published) {
   return { X: short, LinkedIn: long }
 }
 
-export function addBrief(article, id, lesson, published) {
-  const section = document.createElement('section')
-  section.className = 'brief'
+export function addBrief(section, id, title, guide, published, projectMode) {
+  section.className = 'discussion brief'
   section.innerHTML = `
-    <h3>TLDR</h3>
-    <p class="takeaway"></p>
+    <h3>${projectMode ? 'What did you make?' : 'What stood out to you?'}</h3>
     <div class="copy-options"></div>
     <small role="status"></small>
     <textarea readonly hidden aria-label="Post to copy"></textarea>
-    <details class="routes">
-      <summary>Other ways to run this</summary>
-      <dl></dl>
-      <a href="tools.html#day-${id}">Compare all tools and costs →</a>
-    </details>`
-  section.querySelector('.takeaway').textContent = lesson.guide.summary
-  const posts = socialPosts(id, lesson.title, lesson.guide, published)
+    <a href="https://www.linkedin.com/in/abditimer/">Message Abdi on LinkedIn ↗</a>`
+  const posts = socialPosts(id, title, guide, published)
   const status = section.querySelector('[role=status]')
   const fallback = section.querySelector('textarea')
   for (const [name, post] of Object.entries(posts)) {
@@ -47,12 +40,19 @@ export function addBrief(article, id, lesson, published) {
     }
     section.querySelector('.copy-options').append(button)
   }
+}
+
+export function addRoutes(project, id, guide) {
+  const section = document.createElement('details')
+  section.className = 'routes'
+  section.innerHTML = `<summary>Other ways to run this</summary>
+    <dl></dl><a href="tools.html#day-${id}">Compare all tools and costs →</a>`
   for (const [key, label] of [['online','Free online'], ['local','On your machine'], ['paid','Paid option']]) {
     const term = document.createElement('dt')
     const description = document.createElement('dd')
     term.textContent = label
-    description.textContent = lesson.guide[key]
+    description.textContent = guide[key]
     section.querySelector('dl').append(term, description)
   }
-  article.querySelector('h2').after(section)
+  project.append(section)
 }

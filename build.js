@@ -24,10 +24,17 @@ for (let n=1; n<=31; n++) {
     opening: existsSync(opening) ? readFileSync(opening, 'utf8') : '',
     interactive: existsSync(source + '/experiment.js')
   }
-  for (const track of ['user','builder','researcher']) {
+  const tracks = ['user','builder','researcher']
+  const rogueFile = ['rogue.html', 'rouge.html'].find(file => existsSync(source + '/' + file))
+  for (const track of tracks) {
     const lesson = readFileSync(source+'/'+track+'.html','utf8')
     lessons[id][track] = lesson
     if (!lesson.includes('https://')) throw Error('Missing further reading in '+source+'/'+track)
+  }
+  if (rogueFile) {
+    const story = readFileSync(source + '/' + rogueFile, 'utf8')
+    if (!story.includes('https://')) throw Error('Missing further reading in '+source+'/'+rogueFile)
+    lessons[id].rogue = story
   }
   cpSync(source,out+'/'+id,{recursive:true})
 }

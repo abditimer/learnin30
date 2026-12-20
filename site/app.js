@@ -1,12 +1,22 @@
+import { picker } from './tools.js'
 import { addBrief } from './brief.js'
 import edition from './edition.js'
 import { illustrate } from './art.js'
+
+// Refresh a restored book when the reader changed tools on the Info page.
+window.addEventListener('pageshow', event => {
+  const savedTool = localStorage.getItem('2027/tool')
+  if (event.persisted && savedTool && savedTool !== picker.value) {
+    picker.value = savedTool
+    picker.dispatchEvent(new Event('change'))
+  }
+})
 
 const tracks = {
   user: {
     audience: 'New to AI',
     time: '5–15 min',
-    outcome: 'Try everyday AI tools. Make a timer, a calendar and a short film you can keep.'
+    outcome: 'Try everyday AI tools. Make a game, a calendar and a short film you can keep.'
   },
   builder: {
     audience: 'Developers and data scientists',
@@ -110,6 +120,7 @@ function displayMode() {
     content.innerHTML = edition.lessons[article.dataset.day][mode]
     showProgress(article)
   }
+  document.dispatchEvent(new Event("modechange"))
 }
 
 // Read the chapter crossing the upper third of the page, including short final chapters.
@@ -131,7 +142,7 @@ function updateMargin() {
   active?.removeAttribute('aria-current')
   active = link
   active.setAttribute('aria-current', 'location')
-  document.querySelector('.tools-link').href = 'tools.html' + (active.hash === '#intro' ? '' : active.hash)
+  document.querySelector('[data-info]').href = 'tools.html' + (active.hash === '#intro' ? '' : active.hash)
   margin.scrollTop = active.offsetTop - margin.clientHeight / 2
   margin.scrollLeft = active.offsetLeft - margin.clientWidth / 2
 }

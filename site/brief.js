@@ -22,7 +22,7 @@ export function addBrief(article, id, lesson, published) {
     <small role="status"></small>
     <textarea readonly hidden aria-label="Post to copy"></textarea>
     <details class="routes">
-      <summary>Run this with your tools</summary>
+      <summary>Other ways to run this</summary>
       <dl></dl>
       <a href="tools.html#day-${id}">Compare all tools and costs →</a>
     </details>`

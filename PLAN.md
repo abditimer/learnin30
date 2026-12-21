@@ -2,28 +2,33 @@
 
 ## What counts as a finished chapter
 
-Open with something the reader can change. Give one short task, a concrete finish line and optional detail for the theory and further reading. Completion is voluntary. No quizzes or scores.
+Completion is voluntary. No quizzes or scores.
 
-- Everyday User, 5–15 minutes. Make something useful with a free route and sample inputs.
-- Builder, 20–45 minutes. Run an experiment, inspect working source and test a failure case.
-- Researcher, 45–90 minutes. Read one paper, vary one condition and record the evidence.
+- Everyday, 5–15 minutes. Rotate examples across sales, operations, art, home and other contexts. Offer a free, guided route without technical prerequisites.
+- Builder, 20–45 minutes. Give developers an open question with a technical constraint. Offer Abdi’s approach under “Build with me”. Leave the project, stack and success check open.
+- Researcher. Choose one interesting, timely or foundational paper and explain its relevance in a sentence.
+- Rogue. Mix surprising finds across fields, including Abdi’s picks. Verify each claim and link straight to the source.
+
+Every project should leave readers with something they can show, one change they can explain and a copy they can keep. Supply a starter for anyone joining mid-month. Keep the two reading tracks independent through Day 31.
 
 ## Editorial calendar
 
 | January | Focus | What to keep |
 | --- | --- | --- |
-| 1–7 | Inference, training, alignment and reasoning | A first app and a comparison of model behaviour |
-| 8–14 | Providers, research, documents, voice and video | A source-backed brief and an edited clip |
-| 15–21 | Local and always-on agents, connectors and skills | A reusable skill tested on unfamiliar examples |
-| 22–28 | Coding, multi-agent systems, automation and recursive self-improvement | A working app and a scheduled workflow |
-| 29–31 | Delegation, evaluation and reflection | A finished project with a before-and-after comparison |
+| 1–7 | Agent harnesses, creative projects, tool use, evaluation and memory | A working creation, a tested revision and a reusable brief |
+| 8–14 | Cost, reasoning effort, retrieval, files and evidence | A decision traced to a source or calculation |
+| 15–21 | Skills, connections, permissions, local models and testing | A portfolio and a reusable guide with checks |
+| 22–28 | Workflows, delegation, scheduled runs and bounded improvement | A creative campaign and a workflow that recovers from failure |
+| 29–31 | Integration, testing and showcase | One tool someone else can use and a gallery of three builds |
+
+Pair the project tracks around one observable change each day. Give Everyday readers a result they can keep and Builders a question about how the system behaves. Put larger experiments behind an optional extension.
 
 Keep individual chapter drafts private until release. Recheck current model reports and tool access before publishing. Pair lab claims with a practical test and an independent source where possible.
 
 ## December milestones
 
 - **5–7 Dec.** Review the curriculum, confirm the launch details and select pilot readers.
-- **8–12 Dec.** Build and test the opening three chapters with all three audiences.
+- **8–12 Dec.** Build and test the opening three chapters with all four tracks.
 - **13–16 Dec.** Finish the first week and settle the reusable chapter format.
 - **17–26 Dec.** Prepare days 8–21. In parallel, configure hosting and rehearse scheduled and manual publishing.
 - **27–30 Dec.** Finish days 22–31. Review code, sources, downloads and social previews.
@@ -31,12 +36,12 @@ Keep individual chapter drafts private until release. Recheck current model repo
 
 Aim to finish the full month in December. The minimum launch target is seven approved days and a rolling seven-day production buffer.
 
-Each release includes a short takeaway, a practical interaction, three learning paths, free and paid tool guidance and optional further reading. The author checks current claims and approves each revision before release. Share the daily summary on X and the expanded challenge on LinkedIn after verifying the public links.
+Each release includes two project tracks with tool guidance, a paper and a Rogue story. The author checks current claims and approves each revision before release. Share the daily summary on X and the expanded challenge on LinkedIn after verifying the public links.
 
 ## Release design
 
 Keep drafts in a separate private repository. Only the public site and released material belong here. The build also checks the UTC date. January in London uses UTC.
 
-Implement a private scheduled workflow with a manual trigger. At 07:10 UTC each January morning, find missing approved days up to today. Validate all three lessons and explicitly approved assets. Copy each day into challenges/DD, test, commit, tag and publish a GitHub release. Deploy only dist from the public repository. Check the live chapter and its downloads. Retry missing steps without duplicating releases. Alert the maintainer on failure. Keep earlier chapters accessible after January.
+Implement a private scheduled workflow with a manual trigger. At 07:10 UTC each January morning, find missing approved days up to today. Validate all four tracks and explicitly approved assets. Copy each day into challenges/DD, test, commit, tag and publish a GitHub release. Deploy only dist from the public repository. Check the live chapter and its downloads. Retry missing steps without duplicating releases. Alert the maintainer on failure. Keep earlier chapters accessible after January.
 
 The release workflow and hosting are pending. Until automation is verified, publish manually using the same sequence.

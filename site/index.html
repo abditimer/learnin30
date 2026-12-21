@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learn AI in 30 Days · Abdi Timer</title>
+<title>30 Days with AI · Abdi Timer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2940'/%3E%3Cpath fill='%23fbfaf5' d='M4 6Q10 5 15 9V26Q10 22 4 23ZM28 6Q22 5 17 9V26Q22 22 28 23Z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script>try{if(localStorage.getItem('2027/theme')==='night')document.documentElement.dataset.theme='night'}catch{}</script>
 <script type="module" src="app.js"></script>
@@ -28,7 +29,7 @@
 <nav class="margin days" aria-label="January chapters">
   <a href="#intro" aria-label="Introduction">Intro</a>
 </nav>
-<aside class="dock" aria-label="Learning preferences">
+<aside class="dock" id="setup" popover aria-label="Tool and compute budget">
     <div class="tools-link">
       <label>My tool <select id="tool" aria-label="My AI tool"></select></label>
       <a href="tools.html" data-info="tools">Info</a>
@@ -43,22 +44,80 @@
       <span class="pounds" aria-hidden="true"></span>
       <small id="budget-note"></small>
     </div>
+    <button class="done" popovertarget="setup" popovertargetaction="hide">Done</button>
 </aside>
 <main>
   <section class="cover" id="intro">
-    <p class="imprint">January 2027</p>
-    <h1>Learn AI <em>in 30 Days</em></h1>
-    <p class="credit">By Abdi Timer</p>
-    <canvas width="1200" height="600" aria-hidden="true"></canvas>
+    <h1>30 Days <em>with AI</em></h1>
+    <p class="credit">By Abdi Timer, 1–31 January 2027. Thirty projects and a showcase: pick how you want to spend them.</p>
+    <div class="stage" data-track="user" role="group" aria-label="Choose your track">
+      <button class="pick" data-pick="user" aria-pressed="true">
+        <svg class="fig" viewBox="0 0 120 150" aria-hidden="true">
+          <g class="person a" transform="translate(28 140) scale(.72)">
+            <circle class="hat" cx="0" cy="-92" r="5"/><circle class="head" cx="0" cy="-86" r="9"/>
+            <path d="M0-77V-42M0-42-9 0M0-42 9 0"/><path class="arm l" d="M0-68-14-50"/><path class="arm r" d="M0-68 14-50"/>
+          </g>
+          <g class="person c" transform="translate(94 140) scale(.8)">
+            <circle class="head" cx="0" cy="-86" r="9"/><path class="hair" d="M-9-88A9 9 0 0 1 9-88"/>
+            <path d="M0-77V-42M0-42-9 0M0-42 9 0"/><path class="arm l" d="M0-68-14-50"/><path class="arm r" d="M0-68 14-50"/>
+          </g>
+          <g class="person b" transform="translate(61 140)">
+            <circle class="head" cx="0" cy="-86" r="9"/>
+            <path d="M0-77V-42M0-42-9 0M0-42 9 0"/><path class="arm l" d="M0-68-14-50"/><path class="arm r" d="M0-68 14-50"/>
+            <path class="shirt" d="M-6-66H6"/>
+          </g>
+        </svg>
+        <span class="name">Everyday</span><span class="verb">Make something useful</span>
+      </button>
+      <button class="pick" data-pick="builder" aria-pressed="false">
+        <svg class="fig" viewBox="0 0 120 150" aria-hidden="true">
+          <g class="person" transform="translate(32 140)">
+            <circle class="head" cx="0" cy="-86" r="9"/>
+            <path d="M0-77V-42M0-42-9 0M0-42 9 0"/>
+            <path class="arm l" d="M0-68 18-56 34-60"/><path class="arm r" d="M0-68 18-54 34-56"/>
+          </g>
+          <path class="desk" d="M54 96H116M60 96V140M110 96V140"/>
+          <path class="screen" d="M70 96 72 56H108L106 96Z"/>
+          <path class="code c1" d="M78 66H98"/><path class="code c2" d="M78 74H92"/><path class="code c3" d="M78 82H100"/>
+          <rect class="phone" x="58" y="82" width="9" height="14" rx="2"/>
+        </svg>
+        <span class="name">Builder</span><span class="verb">Build with me</span>
+      </button>
+      <button class="pick" data-pick="researcher" aria-pressed="false">
+        <svg class="fig" viewBox="0 0 120 150" aria-hidden="true">
+          <g class="person" transform="translate(60 140)">
+            <circle class="head" cx="0" cy="-86" r="9"/>
+            <path d="M0-77V-42M0-42-9 0M0-42 9 0"/>
+            <path class="arm l" d="M0-68-18-52-6-50"/><path class="arm r" d="M0-68 18-52 6-50"/>
+          </g>
+          <g class="book">
+            <path class="cover" d="M60 80 36 76V52L60 56 84 52V76Z"/>
+            <path class="spine" d="M60 56V80"/>
+            <path class="page" d="M60 56 82 54V74L60 78Z"/>
+          </g>
+        </svg>
+        <span class="name">Researcher</span><span class="verb">Read a paper with Abdi</span>
+      </button>
+      <button class="pick" data-pick="rogue" aria-pressed="false">
+        <svg class="fig" viewBox="0 0 120 150" aria-hidden="true">
+          <g class="dancer" transform="translate(60 140)">
+            <g class="body">
+              <circle class="head" cx="0" cy="-86" r="9"/>
+              <path d="M0-77V-42"/>
+              <path class="arm l" d="M0-68-18-86"/><path class="arm r" d="M0-68 18-86"/>
+              <path class="leg l" d="M0-42-12 0"/><path class="leg r" d="M0-42 12 0"/>
+            </g>
+          </g>
+          <g class="note n1"><circle cx="22" cy="52" r="4"/><path d="M26 52V38l6 3"/></g>
+          <g class="note n2"><circle cx="98" cy="40" r="4"/><path d="M102 40V26l6 3"/></g>
+        </svg>
+        <span class="name">Rogue</span><span class="verb">See what AI can do</span>
+      </button>
+    </div>
+    <a class="down" hidden></a>
     <div id="introduction" aria-live="polite">
-      <p class="audience"></p>
       <p class="outcome"></p>
     </div>
-    <details class="compare">
-      <summary>Compare the tracks</summary>
-      <div class="tracks"></div>
-    </details>
-    <a class="down" hidden></a>
     <p class="launch" hidden>The first chapter opens on 1 January.</p>
   </section>
   <div id="chapters"></div>

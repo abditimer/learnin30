@@ -1,7 +1,6 @@
 import { picker } from './tools.js'
 import { addBrief, addRoutes } from './brief.js'
 import edition from './edition.js'
-import { illustrate } from './art.js'
 import { plateHTML } from './plates.js'
 import './paper.js'
 
@@ -16,27 +15,20 @@ window.addEventListener('pageshow', event => {
 
 const tracks = {
   user: {
-    audience: 'New to AI',
-    time: '5–15 min',
-    outcome: 'Try everyday AI tools. Make a game, a calendar and a short film you can keep.'
+    outcome: 'Try AI at work or at home: shape a pitch, plan a busy week or bring a sketch to life. No coding, 5–15 minutes a day.'
   },
   builder: {
-    audience: 'Developers and data scientists',
-    time: '20–45 min',
-    outcome: 'Build a model playground and a personal agent. Stretch goals take each project further.'
+    outcome: 'A daily stretch for developers. I’ll bring the challenge; choose your own stack and build with me. 20–45 minutes a day.'
   },
   rogue: {
-    audience: 'Here to be convinced',
-    time: '1 min',
-    outcome: 'One surprising AI story a day. Follow the link to read or watch it for yourself.'
+    outcome: 'An unexpected AI find every day. Watch a clip or open a story and see for yourself. About a minute a day.'
   },
   researcher: {
-    audience: 'Curious about the theory',
-    time: '30–90 min',
-    outcome: 'Read one paper a day with Abdi. Share what caught your attention.'
+    outcome: 'One paper a day. Read with me: a new result or the paper that started the debate.'
   }
 }
 
+const trackNames = { user: 'an Everyday user', builder: 'a Builder', researcher: 'a Researcher', rogue: 'a Rogue' }
 const chapters = document.querySelector('#chapters')
 const margin = document.querySelector('.margin')
 const buttons = document.querySelectorAll('[data-mode]')
@@ -45,37 +37,26 @@ const saved = legacy?.[1] || localStorage.getItem('2027/mode')
 const normalized = saved === 'rouge' ? 'rogue' : saved
 let mode = Object.hasOwn(tracks, normalized) ? normalized : 'user'
 
-const comparison = document.querySelector('.tracks')
-for (const button of buttons) {
-  const track = tracks[button.dataset.mode]
-  const option = button.cloneNode(true)
-  option.removeAttribute('data-mode')
-  option.removeAttribute('aria-pressed')
-  const audience = document.createElement('small')
-  audience.textContent = track.audience + ' · ' + track.time + ' a day'
-  const outcome = document.createElement('span')
-  outcome.textContent = track.outcome
-  option.append(audience, outcome)
-  option.onclick = () => {
-    button.click()
-    comparison.parentElement.open = false
-    document.querySelector('.compare summary').focus({preventScroll:true})
-  }
-  comparison.append(option)
+// The four figures on the cover choose a track exactly as the header buttons do,
+// so the header's track buttons step aside while the cover is showing.
+const stage = document.querySelector('.stage')
+for (const pick of stage.querySelectorAll('[data-pick]')) {
+  pick.onclick = () => document.querySelector('[data-mode=' + pick.dataset.pick + ']').click()
 }
 
-illustrate(document.querySelector('canvas'))
 for (const id of Object.keys(edition.lessons).sort()) {
   const lesson = edition.lessons[id]
   const article = document.createElement('article')
   article.id = 'day-' + id
   article.dataset.day = id
+  article.dataset.fold = Number(id) % 2 ? 'h' : 'v'
   article.innerHTML = `<p class="day">Day ${id}</p><h2></h2>
     ${plateHTML(id)}
     <div class="project" hidden></div>
     <div class="lesson"></div>
     <div class="discussion"></div>
-    <button class="complete"></button>`
+    <button class="complete"></button>
+    <nav class="pager" aria-label="Other days"></nav>`
   chapters.append(article)
 
   article.querySelector('.complete').onclick = () => {
@@ -121,7 +102,7 @@ if (first) {
   const start = document.querySelector('.down')
   start.hidden = false
   start.href = '#' + first.id
-  start.textContent = 'Begin day ' + first.dataset.day + '  ↓'
+  start.dataset.day = first.dataset.day
 } else {
   document.querySelector('.launch').hidden = false
 }
@@ -139,17 +120,74 @@ function savedProgress(id) {
 function showProgress(article) {
   const complete = savedProgress(article.dataset.day) === 'yes'
   const button = article.querySelector('.complete')
-  button.textContent = complete ? 'Completed ✓ · Undo' : 'Mark complete'
+  button.textContent = complete ? '✓ Done' : 'Mark as done'
+  button.setAttribute('aria-label', complete ? 'Done. Press to undo' : 'Mark day as done')
   button.setAttribute('aria-pressed', String(complete))
+}
+
+// Tool and budget live in one panel (#setup), opened from each project's setup line.
+const dock = document.querySelector('.dock')
+
+// Demos are self-contained downloads. While embedded, follow the book’s
+// preferences and grow with editable content instead of trapping scroll.
+function syncDemo(frame) {
+  const root = frame.contentDocument?.documentElement
+  if (!root) return
+  root.dataset.theme = document.documentElement.dataset.theme || 'paper'
+  root.dataset.motion = document.documentElement.dataset.motion
+}
+new MutationObserver(() => chapters.querySelectorAll('iframe.playground').forEach(syncDemo))
+  .observe(document.documentElement, {attributes:true, attributeFilter:['data-theme','data-motion']})
+
+function connectDemo(frame) {
+  let size
+  frame.addEventListener('load', () => {
+    size?.disconnect()
+    const body = frame.contentDocument?.body
+    if (!body) return
+    syncDemo(frame)
+    function resize() {
+      const height = Math.ceil(body.getBoundingClientRect().height)
+      if (height) frame.style.height = height + 'px'
+    }
+    resize()
+    size = new ResizeObserver(resize)
+    size.observe(body)
+  })
+}
+
+function openProject(project, id, lesson) {
+  project.innerHTML = lesson.opening
+  if (project.firstElementChild?.textContent.trim() !== 'The idea') {
+    project.insertAdjacentHTML('afterbegin', '<h3>The idea</h3><p></p>')
+    project.firstElementChild.nextElementSibling.textContent = lesson.guide.summary
+  }
+  project.querySelector(':scope > p')?.classList.add('takeaway')
+  const lab = project.querySelector(':scope > .experiment')
+  const heading = document.createElement('h3')
+  heading.textContent = 'Today’s project'
+  const budget = document.createElement('p')
+  budget.className = 'budget-tip'
+  budget.innerHTML = '<span></span> <button type="button" popovertarget="setup">Change</button>'
+  project.insertBefore(heading, lab)
+  project.insertBefore(budget, lab)
+  for (const frame of project.querySelectorAll('iframe.playground')) connectDemo(frame)
+  addRoutes(project, id, lesson.guide)
+  if (lesson.interactive) import('./' + id + '/experiment.js')
 }
 
 function displayMode() {
   localStorage.setItem('2027/mode', mode)
   const projectMode = mode === 'user' || mode === 'builder'
-  document.querySelector('.dock').hidden = !projectMode
+  if (!projectMode && dock.matches(':popover-open')) dock.hidePopover()
   const track = tracks[mode]
-  document.querySelector('.audience').textContent = track.audience + ' · ' + track.time + ' a day'
   document.querySelector('.outcome').textContent = track.outcome
+  stage.dataset.track = mode
+  for (const pick of stage.querySelectorAll('[data-pick]')) {
+    pick.setAttribute('aria-pressed', String(pick.dataset.pick === mode))
+  }
+  const start = document.querySelector('.down')
+  if (start.dataset.day) start.textContent = 'Day ' + Number(start.dataset.day) + ' as ' + trackNames[mode] + '  →'
   for (const button of buttons) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode))
   }
@@ -159,15 +197,19 @@ function displayMode() {
     const lesson = edition.lessons[id]
     const fragment = lesson[mode]
     const project = article.querySelector('.project')
+    if (!projectMode && !project.hidden) {
+      for (const frame of project.querySelectorAll('iframe.playground')) {
+        frame.contentDocument?.dispatchEvent(new Event('projecthidden'))
+      }
+    }
     project.hidden = !projectMode
     if (projectMode && !project.hasChildNodes()) {
-      project.innerHTML = `<h3>The idea</h3><p class="takeaway"></p>
-        <h3>Today’s project</h3><p class="budget-tip"></p>${lesson.opening}`
-      project.querySelector('.takeaway').textContent = lesson.guide.summary
-      addRoutes(project, id, lesson.guide)
-      if (lesson.interactive) import('./' + id + '/experiment.js')
+      openProject(project, id, lesson)
     }
     content.innerHTML = fragment ?? '<p>Rogue is unavailable for this day. Choose another track above to continue.</p>'
+    project.querySelector('[data-challenge]')?.remove()
+    const challenge = content.querySelector('[data-challenge]')
+    if (mode === 'builder' && challenge) project.prepend(challenge)
     const heading = content.querySelector('h3')
     const title = projectMode ? lesson.title : heading?.textContent || 'Rogue'
     if (!projectMode) heading?.remove()
@@ -175,31 +217,61 @@ function displayMode() {
     margin.querySelector(`[href="#day-${id}"]`).setAttribute('aria-label', 'Day ' + Number(id) + ' · ' + title)
     const discussion = article.querySelector('.discussion')
     discussion.hidden = !fragment
+    const complete = article.querySelector('.complete')
     if (fragment) addBrief(discussion, id, title, projectMode ? lesson.guide : {
       summary: title + ' — ' + content.querySelector('a').href,
       challenge: 'What stood out to you?'
     }, !edition.preview, projectMode)
-    article.querySelector('.complete').hidden = !fragment
+    if (fragment) discussion.querySelector('.copy-options').append(complete)
+    complete.hidden = !fragment
     showProgress(article)
   }
+  fillPagers()
   showBudget(false)
   document.dispatchEvent(new Event("modechange"))
 }
 
-// Read the chapter crossing the upper third of the page, including short final chapters.
-function readingPosition() {
-  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) return chapters.children.length
-  let index = 0
-  for (const article of chapters.children) {
-    if (article.getBoundingClientRect().top > innerHeight / 3) break
-    index++
+// Each day ends with links to its neighbours, named by the current track's titles.
+function fillPagers() {
+  const days = Array.from(chapters.children)
+  days.forEach((article, i) => {
+    const pager = article.querySelector('.pager')
+    pager.replaceChildren()
+    for (const [other, rel, arrow] of [[days[i - 1], 'prev', '←'], [days[i + 1], 'next', '→']]) {
+      if (!other) { pager.append(document.createElement('span')); continue }
+      const link = document.createElement('a')
+      link.href = '#' + other.id
+      link.rel = rel
+      link.innerHTML = '<small></small><span></span>'
+      link.firstChild.textContent = (rel === 'prev' ? arrow + ' ' : '') + 'Day ' + Number(other.dataset.day) + (rel === 'next' ? ' ' + arrow : '')
+      // Read before paper.js re-splits the titles on modechange, while they are still plain text.
+      link.lastChild.textContent = other.querySelector('h2').textContent
+      pager.append(link)
+    }
+  })
+}
+
+// One day at a time: #day-07 shows Day 7 on its own; anything else shows the cover.
+const cover = document.querySelector('.cover')
+let view = null
+function showView(focus) {
+  const target = /^#day-\d\d$/.test(location.hash) ? document.getElementById(location.hash.slice(1)) : null
+  view = target?.parentElement === chapters ? target : null
+  cover.hidden = Boolean(view)
+  for (const article of chapters.children) article.hidden = article !== view
+  document.body.classList.toggle('on-cover', !view)
+  scrollTo({top:0, behavior:'instant'})
+  if (focus && view) {
+    const title = view.querySelector('h2')
+    title.tabIndex = -1
+    title.focus({preventScroll:true})
   }
-  return index
+  updateMargin()
 }
 
 let active
 function updateMargin() {
-  const link = chapterLinks[readingPosition()]
+  const link = view ? chapterLinks.find(item => item.hash === '#' + view.id) : chapterLinks[0]
   if (active === link) return
   active?.removeAttribute('aria-current')
   active = link
@@ -212,13 +284,11 @@ function updateMargin() {
 for (const button of buttons) {
   button.onclick = () => {
     if (button.dataset.mode === mode) return
-    const current = chapters.children[readingPosition() - 1]
-    const lesson = current?.querySelector('.lesson')
-    const readingLesson = lesson && lesson.getBoundingClientRect().top < 80
+    // The day's text changes with the track, so start again from its title.
+    const reading = view && scrollY > view.querySelector('h2').offsetTop
     mode = button.dataset.mode
     displayMode()
-    if (current && (readingLesson || current.getBoundingClientRect().top < 100)) current.scrollIntoView({behavior:'instant'})
-    updateMargin()
+    if (reading) scrollTo({top:0, behavior:'instant'})
   }
 }
 
@@ -246,17 +316,14 @@ function showBudget(animate) {
     }
     pounds.append(glyph)
   }
-  for (const note of chapters.querySelectorAll('.budget-tip')) {
-    note.textContent = level + ' compute · ' + tip
+  for (const note of chapters.querySelectorAll('.budget-tip span')) {
+    note.textContent = 'Using ' + picker.value + ' · ' + level + ' compute. ' + tip
   }
 }
 slider.oninput = () => showBudget(true)
+picker.addEventListener('change', () => showBudget(false))
 displayMode()
 if (legacy) history.replaceState(null, '', '#day-' + (legacy[2] || '01'))
-if (location.hash.startsWith('#day-')) {
-  document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})
-}
-window.addEventListener('scroll', updateMargin, {passive:true})
-window.addEventListener('resize', updateMargin)
-document.fonts.ready.then(updateMargin)
-updateMargin()
+history.scrollRestoration = 'manual'
+showView(false)
+window.addEventListener('hashchange', () => showView(true))

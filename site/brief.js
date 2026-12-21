@@ -16,16 +16,16 @@ export function addBrief(section, id, title, guide, published, projectMode) {
   section.className = 'discussion brief'
   section.innerHTML = `
     <h3>${projectMode ? 'What did you make?' : 'What stood out to you?'}</h3>
-    <div class="copy-options"></div>
+    <div class="copy-options"><a href="https://www.linkedin.com/in/abditimer/">Message Abdi ↗</a></div>
     <small role="status"></small>
-    <textarea readonly hidden aria-label="Post to copy"></textarea>
-    <a href="https://www.linkedin.com/in/abditimer/">Message Abdi on LinkedIn ↗</a>`
+    <textarea readonly hidden aria-label="Post to copy"></textarea>`
   const posts = socialPosts(id, title, guide, published)
   const status = section.querySelector('[role=status]')
   const fallback = section.querySelector('textarea')
   for (const [name, post] of Object.entries(posts)) {
     const button = document.createElement('button')
     button.textContent = 'Copy for ' + name
+    button.className = 'copy'
     button.onclick = async () => {
       fallback.hidden = true
       try {
@@ -38,7 +38,7 @@ export function addBrief(section, id, title, guide, published, projectMode) {
         status.textContent = 'Copy the selected text.'
       }
     }
-    section.querySelector('.copy-options').append(button)
+    section.querySelector('.copy-options > a').before(button)
   }
 }
 

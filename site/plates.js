@@ -4,12 +4,10 @@
 // reveal: --p (scroll progress) and --par (parallax) are set on .plate.
 
 const W = 800
-const H = 340
+const H = 380
 const MOTIFS = ['contour', 'waves', 'petals', 'ridges', 'orbits', 'fan', 'folds', 'shell', 'stars', 'ribbons']
-const NAMES = {
-  contour: 'Contour', waves: 'Folded waves', petals: 'Petals', ridges: 'Ridges', orbits: 'Orbits',
-  fan: 'Fan', folds: 'Fold', shell: 'Shell', stars: 'Constellation', ribbons: 'Ribbons'
-}
+// Sparse designs sit in a dark box so the paper stands out; full-bleed ones stay light.
+const DARK = new Set(['petals', 'fan', 'orbits', 'shell', 'stars'])
 
 function seeded(seed) {
   return () => {
@@ -235,7 +233,7 @@ export function motifFor(day) {
   return MOTIFS[(d + 3 * Math.floor(d / 10)) % MOTIFS.length]
 }
 
-// The shadow box for one day: stacked paper, a cut numeral and an index line.
+// The shadow box for one day: stacked paper and a cut numeral.
 export function plateHTML(day) {
   const d = Number(day)
   const id = String(d).padStart(2, '0')
@@ -246,9 +244,9 @@ export function plateHTML(day) {
   const origin = layers.origin || [W / 2, H / 2]
   const groups = layers.map((layer, k) =>
     `<g class="l${layer.t ? ' t' : ''}" style="--k:${k}" filter="url(#sh-${id})">${layer.t ? layer.html : layer}</g>`).join('')
-  return `<figure class="plate" data-plate="${motif}">
+  return `<figure class="plate" data-plate="${motif}"${DARK.has(motif) ? ' data-tone="dark"' : ''}>
 <div class="frame"><svg class="art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" style="--n:${layers.length};--ox:${n1(origin[0])}px;--oy:${n1(origin[1])}px" aria-hidden="true" focusable="false">
-<defs><filter id="sh-${id}" filterUnits="userSpaceOnUse" x="-80" y="-80" width="${W + 160}" height="${H + 200}"><feDropShadow dx="0" dy="3" stdDeviation="3.2" flood-color="#14130e" flood-opacity=".36"/></filter></defs>${groups}</svg>
-<span class="numeral" aria-hidden="true">${id}</span></div>
-<figcaption>Plate ${id} · ${NAMES[motif]}</figcaption></figure>`
+<defs><filter id="sh-${id}" filterUnits="userSpaceOnUse" x="-80" y="-80" width="${W + 160}" height="${H + 200}"><feGaussianBlur in="SourceAlpha" stdDeviation="5.5" result="b1"/><feOffset in="b1" dy="8" result="o1"/><feComponentTransfer in="o1" result="soft"><feFuncA type="linear" slope=".34"/></feComponentTransfer><feGaussianBlur in="SourceAlpha" stdDeviation="1" result="b2"/><feOffset in="b2" dy="1.8" result="o2"/><feComponentTransfer in="o2" result="tight"><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode in="soft"/><feMergeNode in="tight"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="gr-${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${d}"/><feColorMatrix type="saturate" values="0"/></filter></defs>${groups}<rect class="grain" width="${W}" height="${H}" filter="url(#gr-${id})"/></svg>
+<span class="numeral" aria-hidden="true">${id}</span></div></figure>`
 }

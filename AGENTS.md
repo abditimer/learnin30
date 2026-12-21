@@ -1,4 +1,4 @@
-# Working on Learn AI in 30 Days
+# Working on 30 Days with AI
 
 Read [README.md](README.md) for the current site and [PLAN.md](PLAN.md) for the January 2027 schedule. The course has **31 days**, including the showcase. These rules apply when working from the public project root. Pass them to agents working directly in the separate private studio repo.
 
@@ -8,6 +8,17 @@ Read [README.md](README.md) for the current site and [PLAN.md](PLAN.md) for the 
 2. In the shared task or coordinating chat, claim a lane, outcome, exact files, dependencies and acceptance check. The coordinator keeps the assignments together and names one person to integrate shared edits. Avoid a shared status file that everyone must edit.
 3. Give each file one writer at a time. Split content by day, then by profile if needed. If two tasks need the same file, agree on the interface first and send the change to its owner or sequence the edits. Separate branches alone do not resolve overlapping ownership.
 4. Hand off the files changed, checks run and results, remaining decisions and who needs to act. The integrator checks the combined result. Keep private examples and draft links in private handoffs.
+
+## Keep the main documents in sync
+
+Every agent owns the documentation impact of its changes. Before finishing, compare the changed behaviour or content with the relevant source documents and update them in the same work session. Read the existing text and diffs first to preserve other work.
+
+- **Curriculum or daily projects** — Update the private `studio/CURRICULUM.md` when a day’s topic, project, learning goal, sequence or deliverable changes. Check dependent days, their `guide.json` and the showcase. Update `studio/README.md` when its examples, readiness notes or instructions change. Update `studio/LAUNCH.md` when milestones, review criteria or release procedures change.
+- **Course scope or reader experience** — Update the public `README.md` for changes to tracks, dates, setup, tools, progress, project format or commands. Update `PLAN.md` for changes to the editorial schedule, track definitions or release design. Update `DESIGN.md` for changes to visual rules, components, motion or accessibility behaviour.
+- **Implementation** — Check the relevant docs when changing `site/`, build scripts, tests or configuration. Update documented commands, file formats, defaults and examples wherever the implementation changes them. Check the corresponding private instructions when they are available.
+- **Private boundaries** — Keep unpublished curriculum details, draft links, credentials and approval records in the private studio. Public docs may describe the general process and released material. If the private checkout is unavailable, flag the exact documents and changes needed in the handoff.
+
+Coordinate shared document edits with their owner before writing. If another agent owns a document, send the required change to that owner and have the integrator verify it was applied. At handoff, list the documents checked and updated, or explain why no documentation change was needed. Check links and examples after editing.
 
 Example assignment for a single day
 
@@ -36,10 +47,12 @@ Follow these four formats wherever the earlier January plan describes three trac
 
 ### Everyday and Builder
 
-Plan 30 daily projects and a Day 31 showcase. Everyday (`user.html`) makes something useful without coding and always offers a free route. Builder (`builder.html`) provides runnable source and a failure case to test. Use the same project at different depths when practical.
+Plan 30 daily projects and a Day 31 showcase. Everyday (`user.html`) welcomes people across sales, operations, art and daily life. Rotate contexts, explain unfamiliar words and offer a free path without coding.
+
+Builder (`builder.html`) gives developers a daily stretch. Start with a `<p data-challenge>` that poses a technical question with room for several builds. Let readers choose the output, stack and test. Put runnable source, a specific failure case and Abdi’s route inside optional “Build with me” details. The example is one possible approach.
 
 1. **The idea** introduces one concept in plain language.
-2. **Today's project** takes most of the space. Show a working example, provide a starting input or file, walk through the build and give a clear finish line. Let readers personalise and save the result.
+2. **Today's project** takes most of the space. Show a working example, provide a starting input or file, guide Everyday readers to a clear finish line and let Builders define their own. Let readers personalise and save the result.
 3. **What happened?** connects the result and its limitations to the opening idea.
 4. **So what?** gives one concrete use beyond this project.
 5. **Keep going** offers a variation and a useful resource.
@@ -48,8 +61,8 @@ Plan 30 daily projects and a Day 31 showcase. Everyday (`user.html`) makes somet
 
 Choose these independently of the project, including on Day 31. Keep each entry to one or two lines followed by a direct link.
 
-- **Researcher** (`researcher.html`) is a reading club. Name one paper, give readers a reason to read it with Abdi and link to the paper. No required notebook, replication or assignment.
-- **Rogue** is for readers who want to be convinced. Lead with one surprising, verified AI achievement and link to the article or video that shows it. Check the original source and distinguish a partial result from solving the whole problem.
+- **Researcher** (`researcher.html`) is a reading club. Choose one timely or influential paper, explain what makes it interesting now and link to the paper. No required notebook, replication or assignment.
+- **Rogue** is for readers who want to be convinced. Vary the topics freely and welcome Abdi’s own finds. Lead with one surprising, verified use of AI and link to the article or video that shows it. Check the original source and distinguish a partial result from solving the whole problem.
 
 Use **Rogue** in copy, `rogue.html` for stories and `rogue` for the track key. Preserve older links and saved progress. Test a day with a story and a legacy day without one. Verify the fallback and hidden completion control.
 

@@ -1,51 +1,105 @@
-# Learn AI in 30 Days
+# 30 Days with AI
 
-Starting 1 January 2027, join Abdi Timer for a month of AI projects, papers and stories. Choose a track each day.
+**30 projects. One showcase. 1–31 January 2027, with Abdi Timer.**
 
-| Track | What you do |
+Pick a reason to spend a little time with AI today.
+
+- **Everyday** — make something useful for work, home or a creative project. No coding experience needed.
+- **Builder** — a daily stretch for developers. I’ll bring an idea and a challenge. You decide what to build.
+- **Researcher** — one paper worth reading today, with a short note on why it matters.
+- **Rogue** — something that made me stop and say, “AI can do that?” Follow the link and see for yourself.
+
+On the cover each track is a small animated figure. Choose one and a line runs to Day 1, so you know which path you're on. Switch whenever you like.
+
+If you’re building this month, keep the versions you like. By the showcase you’ll have a collection of projects and a story behind each one.
+
+[Get started](#your-first-five-minutes) · [Choose a track](#four-ways-to-join) · [Keep a project log](#keep-a-project-log) · [Run the site](#run-the-site-locally)
+
+## Your first five minutes
+
+1. Pick a track and open any released day.
+2. On Everyday, try the example and change it to suit you. On Builder, read the challenge and sketch your own approach. Open **Build with me** if you want to see mine.
+3. Save something you can use or show. Here to read? Follow the paper or story link and share what caught your attention if you like.
+
+The course starts on 1 January. Chapters appear as they’re released and stay available. You read one day at a time, and each day links to the days either side. On **31 January**, pick three pieces for your gallery. Demonstrate one in 60 seconds, including the mistake that taught you the most. A private showing counts.
+
+## Four ways to join
+
+Switch whenever you like. Each track has its own optional completion button.
+
+| Track | What you do | Time to allow |
+| --- | --- | --- |
+| **Everyday** | Try a free example and adapt it to your life. You might be in sales preparing a pitch, in operations planning a shift or an artist trying out a scene. | 5–15 minutes |
+| **Builder** | Pick a technical challenge, use your own stack and decide how to tell if it works. Build alongside Abdi or take the idea somewhere else. | 20–45 minutes |
+| **Researcher** | Read a timely paper or a landmark result that helps explain a current question. | At your own pace |
+| **Rogue** | Discover an unexpected use of AI in a short article, video or demo. The subject can change completely tomorrow. | A minute to start |
+
+The two reading tracks continue through 31 January. You can share a project or a thought on X or LinkedIn, or contact Abdi directly. The site leaves posting to you.
+
+## What you’ll learn
+
+| January | The question behind the projects |
 | --- | --- |
-| **Everyday** | Make something useful with an AI tool. No coding experience needed. |
-| **Builder** | Build a working project, inspect the code and test what happens when something goes wrong. |
-| **Researcher** | Read one paper with Abdi. A line or two explains why it’s worth reading, followed by a link to the paper. |
-| **Rogue** | See how far AI has come. Each day brings one surprising story in a line or two, then a link to read or watch it yourself. |
+| 1–7 | How does an AI assistant turn my idea into something I can test, fix and use? |
+| 8–14 | What does a better answer cost, and can I trace it back to a source or calculation? |
+| 15–21 | Which instructions can I reuse, and what should an assistant be allowed to do? |
+| 22–28 | Which tasks belong together, which can run in parallel and when should automation stop? |
+| 29–31 | Can someone else use what I built without me standing next to them? |
 
-## What a day looks like
+Everyday and Builder explore the same idea each day. You can try it in a ready-made example or build your own way to test it. Save a first attempt and a revision so you can show what changed.
 
-### Everyday and Builder · 30 projects and a showcase
+Project chapters follow the same rhythm. **The idea** introduces one concept through the opening example. **Today’s project** gives Everyday readers a guided project. Builders choose their own finish line. **What happened?** explains the result. **So what?** takes it somewhere new. **Keep going** gives you a variation and a useful resource.
 
-Inspired by JavaScript30, the goal is to learn AI by making something every day. On 31 January, show what you made.
+## Choose your tools
 
-| Part | What happens |
+Start in a browser. No course sign-in, subscription or installation is needed for the embedded examples. Some demonstrations use prepared data or simulated runs. The chapter explains what runs in the browser and where you use your own assistant.
+
+- **Online** — a free chat can help draft or revise a project. An account may be required and usage limits vary. Use the supplied examples before uploading anything personal.
+- **Local** — downloaded HTML examples open in a browser. Running a model or a scheduled task on your computer may require software, memory and a machine that stays awake.
+- **Paid** — optional capacity for more runs or larger inputs. Check the provider’s prices and set your own limit. The course slider cannot enforce a bill.
+
+On the project tracks, Low tries one example, Medium changes one input, and High compares more examples across models. For setup and costs see the [tool guide](site/tools.html) or choose **Info** in the book.
+
+## Keep a project log
+
+Progress and tool preferences stay in this browser. Clearing site data or changing devices can lose them. Download your work separately. Copy this row into Notes or a project README and fill it in after each build.
+
+| Day | Profile | Question | Tool and budget | What I tried | Result or file | Next change |
+| --- | --- | --- | --- | --- | --- | --- |
+| 01 | Everyday | Can a friend use it unaided? | Browser, Low | Removed my instructions | first-try.html | Add a hint |
+
+A dated folder like `2027-01-01/` is enough. Keep the original and your revision so you can replay the difference.
+
+<details>
+<summary>Optional · Keep your work on GitHub</summary>
+
+1. Sign in to GitHub, select **New repository**, give it a name and choose visibility. Choose private if you’re unsure. Add a README and create the repository.
+2. Edit the README. Write what the project should do, how to open or run it and one input to try. Commit the change with a short message.
+3. Use **Add file** to upload your first reviewed source example and fictional sample data. Leave out credentials, private inputs, generated output and other people’s work you lack permission to share.
+4. Change one rule or example. Commit it with a message explaining why. Open the commit history and compare the two versions.
+5. Before sharing, check the files and history for personal information. Publishing is optional.
+
+</details>
+
+## Run the site locally
+
+From a checkout with Node 22 and Python 3, run `npm start` and open [the public edition](http://127.0.0.1:4173). No package installation is required. Before the first release you’ll see the cover and tool guide. Stop the server with Control-C.
+
+| Command | Purpose |
 | --- | --- |
-| The idea | Meet one concept in plain English. |
-| **Today’s project** | **Spend most of your time here.** Try a working example, build your own version step by step, test it and save it. |
-| What happened? | Connect the result to the idea and explain what went wrong or surprised you. |
-| So what? | Find another place where the same skill could help. |
-| Keep going | Try a variation or follow a link to learn more. |
+| `npm test` | Run the calendar, discussion and illustration checks. |
+| `npm run build` | Generate the public edition from eligible released chapters in `challenges/DD/`. |
+| `npm run preview` | For maintainers with the separate private studio, build and serve the draft edition on port 4174. |
 
-Choose a tool and a Low, Medium or High compute budget for these two tracks.
-
-### Researcher and Rogue · one link a day
-
-**Researcher and Rogue** continue through 31 January with the final paper and story. Both are short reading experiences without interactive demos, tool setup or compute settings.
-
-**Discussion belongs on every track.** Share what you made or what you thought on X or LinkedIn, or message Abdi directly. Participation is optional.
-
-## Run locally
-
-With Node 22 and Python 3 installed, run `npm start` and open http://127.0.0.1:4173. Run `npm test` for calendar checks. No dependencies or account are required.
-
-Switch tracks at the top of the page. Progress and compute preferences stay in this browser. The pound signs suggest relative effort and do not set billing limits.
+Restart the server after edits. Builds replace their output folders. Never edit generated files or deploy the preview.
 
 ## Contributing a day
 
-The site provides copyable posts for X and LinkedIn, plus a link to Abdi’s LinkedIn profile. Readers choose what to send.
+Read [AGENTS.md](AGENTS.md), the [January plan](PLAN.md) and the [design system](DESIGN.md). Keep unpublished work out of this repository. A date check cannot hide public files.
 
-- Keep drafts private. Released days live in `challenges/DD/`. The build requires `title.txt`, `guide.json`, `user.html`, `builder.html` and `researcher.html`. Include the Rogue story in `rogue.html`. Older days can omit it. Start each reading fragment with an `h3` for its title, then a short introduction and a direct HTTPS link.
-- In `guide.json`, keep `summary` short enough for X, use `challenge` for the longer LinkedIn exercise and describe `online`, `local` and `paid` routes. Published posts link to the challenge folder. Preview copies omit the link.
-- Projects can include `opening.html` and `experiment.js`. Use reviewed HTML fragments, unique IDs across chapters and subheadings starting at h3. Link assets relative to the site root using the day directory.
-- Run `npm run build` after each release to generate `dist/` for static hosting.
+- Write the two project tracks in `user.html` and `builder.html`. Put the short paper and story in `researcher.html` and `rogue.html`. Each fragment needs a relevant HTTPS link. Older chapters can omit Rogue.
+- Use `opening.html` for a working example and `experiment.js` for optional chapter behaviour. A self-contained local iframe with class `playground` and a descriptive title can also serve as a downloadable starter. Link files from the site root with their day directory.
+- In `guide.json`, provide plain text for `summary`, `challenge`, `online`, `local` and `paid`. Add `title.txt` once the fragments are ready for preview.
+- Test the example on a narrow screen and with a keyboard. Check reduced motion, night edition, downloads, track switching and progress after reload. Review every file before release. The build copies the whole day folder.
 
-See [the January plan](PLAN.md). Code is [MIT licensed](LICENSE). Original lessons are [CC BY 4.0](LICENSE-content). Linked works belong to their authors.
-
-Visual rules, including the paper-cut headings and daily plates, are in [DESIGN.md](DESIGN.md). For parallel work, see [agent assignments and contribution rules](AGENTS.md).
+Code is [MIT licensed](LICENSE). Original lessons are [CC BY 4.0](LICENSE-content). Linked works belong to their authors.

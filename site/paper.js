@@ -9,8 +9,9 @@ const read = key => { try { return localStorage.getItem(key) } catch { return nu
 const write = (key, value) => { try { localStorage.setItem(key, value) } catch { /* private mode */ } }
 const clamp = value => Math.min(1, Math.max(0, value))
 
-// Headings fold open; the idea paragraph deepens word by word; plates build up.
-const CUT = '.cover h1, article h2, .guide h1, .guide h2, .project > h3, .lesson h3:not([id])'
+// Only the big titles fold open (cover, day titles, guide page title); section headings stay flat.
+// The idea paragraph deepens word by word; plates build up.
+const CUT = '.cover h1, article h2, .guide h1'
 const READ = '.takeaway'
 
 function applyPrefs() {
@@ -35,7 +36,9 @@ function split(el, fold) {
         if (/^\s+$/.test(part)) { fragment.append(part); continue }
         const word = document.createElement('span')
         word.className = fold ? 'cw' : 'rw'
-        word.style.setProperty('--i', index++)
+        word.style.setProperty('--i', index)
+        word.style.setProperty('--r', (Math.sin(index * 12.9898 + part.length * 4.1) ).toFixed(2))
+        index++
         const top = document.createElement('span')
         top.className = 't'
         top.textContent = part
@@ -79,8 +82,9 @@ function apply(el, vh, maxScroll) {
   const key = p.toFixed(3) + par.toFixed(2)
   if (seen.get(el) === key) return
   seen.set(el, key)
-  el.style.setProperty('--p', p.toFixed(3))
-  if (kinds.get(el) === 'plate') el.style.setProperty('--par', par.toFixed(2))
+  const kind = kinds.get(el)
+  if (kind === 'read') el.style.setProperty('--p', p.toFixed(3))
+  if (kind === 'plate') el.style.setProperty('--par', par.toFixed(2))
 }
 
 let queued = false
@@ -107,11 +111,45 @@ const watcher = new IntersectionObserver(entries => {
   schedule()
 }, { rootMargin: '60% 0px 60% 0px' })
 
+// Headings and plates play once, when they arrive. Anything already above the fold, or
+// already shown before a re-render, is simply finished.
+function play(el) {
+  el.dataset.shown = '1'
+  if (reduced()) { el.style.setProperty('--p', 1); return }
+  const words = Number(el.style.getPropertyValue('--n')) || 1
+  const total = kinds.get(el) === 'plate' ? 1900 : Math.min(2400, 650 + words * 110)
+  const t0 = performance.now()
+  const tick = now => {
+    const p = clamp((now - t0) / total)
+    el.style.setProperty('--p', p.toFixed(3))
+    if (p < 1) requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(tick)
+}
+
+const arrive = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const el = entry.target
+    if (entry.isIntersecting) { arrive.unobserve(el); play(el) }
+    else if (entry.boundingClientRect.bottom < 0) {
+      arrive.unobserve(el)
+      el.dataset.shown = '1'
+      el.style.setProperty('--p', 1)
+    }
+  }
+}, { rootMargin: '0px 0px -12% 0px' })
+
 function track(el, kind) {
   if (kinds.has(el)) return
   kinds.set(el, kind)
-  apply(el, innerHeight, root.scrollHeight - innerHeight)
-  watcher.observe(el)
+  if (kind !== 'read') {
+    if (el.dataset.shown || reduced()) el.style.setProperty('--p', 1)
+    else { el.style.setProperty('--p', 0); arrive.observe(el) }
+  }
+  if (kind !== 'cut') {
+    apply(el, innerHeight, root.scrollHeight - innerHeight)
+    watcher.observe(el)
+  }
 }
 
 // ---- entrances for blocks (data-reveal) -------------------------------------
@@ -126,7 +164,7 @@ const reveal = new IntersectionObserver(entries => {
 }, { rootMargin: '0px 0px -8% 0px' })
 
 function markReveal(scope) {
-  const blocks = scope.querySelectorAll('article > .day, article .project > :not(h3), article .lesson > :not(h3), article .discussion, article .complete, .guide section > :not(h1):not(h2)')
+  const blocks = scope.querySelectorAll('article > .day, article .project > :not(h3), article .lesson > :not(h3), article .discussion, .guide section > :not(h1):not(h2)')
   for (const block of blocks) {
     if (block.hasAttribute('data-reveal')) continue
     block.setAttribute('data-reveal', '')
@@ -171,6 +209,14 @@ export function refresh() {
     const numeral = el.querySelector('.numeral')
     if (numeral) { split(numeral, true); numeral.classList.add('cut') }
     track(el, 'plate')
+    const frame = el.querySelector('.frame')
+    frame.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || reduced()) return
+      const box = frame.getBoundingClientRect()
+      el.style.setProperty('--mx', ((event.clientX - box.left) / box.width * 2 - 1).toFixed(2))
+      el.style.setProperty('--my', ((event.clientY - box.top) / box.height * 2 - 1).toFixed(2))
+    })
+    frame.addEventListener('pointerleave', () => { el.style.setProperty('--mx', 0); el.style.setProperty('--my', 0) })
   }
   markReveal(document)
   schedule()

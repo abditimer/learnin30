@@ -21,7 +21,7 @@ If you’re building this month, keep the versions you like. By the showcase you
 2. On Everyday, try the example and change it to suit you. On Builder, read the challenge and sketch your own approach. Open **Build with me** if you want to see mine.
 3. Save something you can use or show. Here to read? Follow the paper or story link and share what caught your attention if you like.
 
-The course starts on 1 January. Chapters appear as they’re released and stay available. You read one day at a time, and each day links to the days either side. On **31 January**, pick three pieces for your gallery. Demonstrate one in 60 seconds, including the mistake that taught you the most. A private showing counts.
+The course starts on 1 January. The whole month is one page: scroll from the cover through each day, or jump with the day index. Chapters appear as they’re released and stay available. On **31 January**, pick three pieces for your gallery. Demonstrate one in 60 seconds, including the mistake that taught you the most. A private showing counts.
 
 ## Four ways to join
 

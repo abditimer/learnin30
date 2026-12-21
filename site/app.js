@@ -55,8 +55,7 @@ for (const id of Object.keys(edition.lessons).sort()) {
     <div class="project" hidden></div>
     <div class="lesson"></div>
     <div class="discussion"></div>
-    <button class="complete"></button>
-    <nav class="pager" aria-label="Other days"></nav>`
+    <button class="complete"></button>`
   chapters.append(article)
 
   article.querySelector('.complete').onclick = () => {
@@ -226,52 +225,31 @@ function displayMode() {
     complete.hidden = !fragment
     showProgress(article)
   }
-  fillPagers()
   showBudget(false)
   document.dispatchEvent(new Event("modechange"))
 }
 
-// Each day ends with links to its neighbours, named by the current track's titles.
-function fillPagers() {
-  const days = Array.from(chapters.children)
-  days.forEach((article, i) => {
-    const pager = article.querySelector('.pager')
-    pager.replaceChildren()
-    for (const [other, rel, arrow] of [[days[i - 1], 'prev', '←'], [days[i + 1], 'next', '→']]) {
-      if (!other) { pager.append(document.createElement('span')); continue }
-      const link = document.createElement('a')
-      link.href = '#' + other.id
-      link.rel = rel
-      link.innerHTML = '<small></small><span></span>'
-      link.firstChild.textContent = (rel === 'prev' ? arrow + ' ' : '') + 'Day ' + Number(other.dataset.day) + (rel === 'next' ? ' ' + arrow : '')
-      // Read before paper.js re-splits the titles on modechange, while they are still plain text.
-      link.lastChild.textContent = other.querySelector('h2').textContent
-      pager.append(link)
-    }
-  })
-}
-
-// One day at a time: #day-07 shows Day 7 on its own; anything else shows the cover.
+// The book is one continuous scroll. Read the chapter crossing the upper third
+// of the page, counting a short final chapter once the page can go no further.
 const cover = document.querySelector('.cover')
-let view = null
-function showView(focus) {
-  const target = /^#day-\d\d$/.test(location.hash) ? document.getElementById(location.hash.slice(1)) : null
-  view = target?.parentElement === chapters ? target : null
-  cover.hidden = Boolean(view)
-  for (const article of chapters.children) article.hidden = article !== view
-  document.body.classList.toggle('on-cover', !view)
-  scrollTo({top:0, behavior:'instant'})
-  if (focus && view) {
-    const title = view.querySelector('h2')
-    title.tabIndex = -1
-    title.focus({preventScroll:true})
+function readingPosition() {
+  if (chapters.children.length && scrollY + innerHeight >= document.documentElement.scrollHeight - 1) {
+    return chapters.children.length
   }
-  updateMargin()
+  let index = 0
+  for (const article of chapters.children) {
+    if (article.getBoundingClientRect().top > innerHeight / 3) break
+    index++
+  }
+  return index
 }
 
 let active
 function updateMargin() {
-  const link = view ? chapterLinks.find(item => item.hash === '#' + view.id) : chapterLinks[0]
+  const position = readingPosition()
+  // The cover offers the track choice itself, so the header buttons wait until it has passed.
+  document.body.classList.toggle('on-cover', position === 0 && cover.getBoundingClientRect().bottom > innerHeight / 3)
+  const link = chapterLinks[position]
   if (active === link) return
   active?.removeAttribute('aria-current')
   active = link
@@ -284,11 +262,13 @@ function updateMargin() {
 for (const button of buttons) {
   button.onclick = () => {
     if (button.dataset.mode === mode) return
-    // The day's text changes with the track, so start again from its title.
-    const reading = view && scrollY > view.querySelector('h2').offsetTop
+    // The text changes with the track, so keep the reader on the same day.
+    const current = chapters.children[readingPosition() - 1]
+    const reading = current && current.getBoundingClientRect().top < 100
     mode = button.dataset.mode
     displayMode()
-    if (reading) scrollTo({top:0, behavior:'instant'})
+    if (reading) current.scrollIntoView({behavior:'instant'})
+    updateMargin()
   }
 }
 
@@ -324,6 +304,13 @@ slider.oninput = () => showBudget(true)
 picker.addEventListener('change', () => showBudget(false))
 displayMode()
 if (legacy) history.replaceState(null, '', '#day-' + (legacy[2] || '01'))
-history.scrollRestoration = 'manual'
-showView(false)
-window.addEventListener('hashchange', () => showView(true))
+if (location.hash.startsWith('#day-')) {
+  const jump = () => document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})
+  jump()
+  // Embedded examples above the day grow as they load, so land on it again.
+  addEventListener('load', jump, {once:true})
+}
+addEventListener('scroll', updateMargin, {passive:true})
+addEventListener('resize', updateMargin)
+document.fonts.ready.then(updateMargin)
+updateMargin()

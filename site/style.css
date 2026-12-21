@@ -474,10 +474,5 @@ html[data-motion=reduce] .fig * { animation:none !important }
 
 .stage + .down { margin-top:0 }
 
-/* One day at a time: neighbours at the foot of each day */
-.pager { display:flex; justify-content:space-between; gap:24px; margin:56px 0 0; padding-top:20px; border-top:1px solid var(--rule) }
-.pager a { display:flex; flex-direction:column; max-width:48%; min-height:44px; text-decoration:none; line-height:1.25 }
-.pager a[rel=next] { text-align:right; margin-left:auto }
-.pager small { font:14px/1.5 var(--sans); color:var(--muted) }
-.pager span { font-size:21px }
-.pager a:hover span { text-decoration:underline; text-decoration-color:var(--accent) }
+/* One continuous scroll: a rule marks where the next day begins */
+article + article { border-top:1px solid var(--rule) }

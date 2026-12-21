@@ -2,6 +2,17 @@
 
 Read [README.md](README.md) for the current site and [PLAN.md](PLAN.md) for the January 2027 schedule. The course has **31 days**, including the showcase. These rules apply when working from the public project root. Pass them to agents working directly in the separate private studio repo.
 
+## One clean scroll
+
+This is the site’s original goal and it comes first. **January is one book on one page: a single continuous scroll from the cover through every released day.**
+
+- Keep every released day in the document, in order. Never show one day at a time, and never split days into separate pages, tabs, carousels or pagination.
+- The day index, `#day-07` links and older `#builder/03` links jump to a place in that scroll. Switching tracks keeps the reader on the same day.
+- Keep it clean. Add a panel, bar, popover or control only when a reader can’t finish the day without it, and prefer removing one.
+- The tool guide (`site/tools.html`) is reference material and may stay a separate page.
+
+A change that breaks this rule needs Abdi’s explicit approval first.
+
 ## Divide the work before editing
 
 1. Check `git status --short` in each repo you will touch. Read the relevant files and existing changes. Leave unrelated work intact.

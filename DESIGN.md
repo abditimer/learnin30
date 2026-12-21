@@ -6,6 +6,7 @@ Read this before touching `site/style.css`, `site/paper.js`, `site/plates.js` or
 
 ## Direction
 
+- **One clean scroll.** The cover and every released day are one continuous page. See [the rule in AGENTS.md](AGENTS.md#one-clean-scroll).
 - Give the headline and one original drawing comparable space. One short, useful sentence opens a page. No decorative labels that don't help the reader find their place.
 - Use ink on paper. Primary actions are solid ink buttons. Avoid wrapping every paragraph in a panel.
 - One signature move per page, repeated: the paper fold. Do not add a second.
@@ -79,7 +80,7 @@ To give one day a hand-made plate instead, add a function to the `BUILD` table i
 
 ## Cover: choose a track
 
-The cover replaces the old canvas drawing with four stick figures (`.stage` in `site/index.html`): Everyday (a small group), Builder (laptop and phone), Researcher (open book) and Rogue (dancing). Each is a button that does the same as the header track buttons. In Builder, lead with the open challenge and keep the worked example in a native “Build with me” disclosure. The chosen track gets the underlined name; the solid **Day 1 as …** button sits below, followed by one sentence that says who the track is for and how long it takes. On wide screens the header's track buttons are hidden while the cover is showing (`body.on-cover`, set by `showView` in `app.js`), so the choice is offered once. On narrow screens the header stays, because hiding it would leave a gap above the day row.
+The cover replaces the old canvas drawing with four stick figures (`.stage` in `site/index.html`): Everyday (a small group), Builder (laptop and phone), Researcher (open book) and Rogue (dancing). Each is a button that does the same as the header track buttons. In Builder, lead with the open challenge and keep the worked example in a native “Build with me” disclosure. The chosen track gets the underlined name; the solid **Day 1 as …** button sits below, followed by one sentence that says who the track is for and how long it takes. On wide screens the header's track buttons are hidden while the cover is showing (`body.on-cover`, set by `updateMargin` in `app.js`), so the choice is offered once. On narrow screens the header stays, because hiding it would leave a gap above the day row.
 
 - Figures are inline SVG using colour tokens only. They stay at their rest pose and loop a short action (wave, type, turn a page, dance) only while chosen, hovered or keyboard-focused. This is the one place a continuous loop is allowed, because it is the control's own feedback and covers a small area.
 - Reduced motion (system or footer toggle) stops every loop. The chosen state still shows by underline.
@@ -87,7 +88,7 @@ The cover replaces the old canvas drawing with four stick figures (`.stage` in `
 
 ## Components
 
-- **Navigation.** One day at a time. The hash picks the view: `#day-07` shows Day 7 alone, and anything else (`#intro`, no hash, an unreleased day) shows the cover. Changing day jumps to the top and moves focus to the day's title. Each day ends with a pager naming the previous and next days in the current track. Older `#builder/03` links still open the right track and day. Underline the current track. The chapter index marks the current day with colour and weight.
+- **Navigation.** One continuous scroll from the cover through every released day, with a 1 px rule between days. `#day-07` jumps to Day 7, and older `#builder/03` links still open the right track and day. Underline the current track. The chapter index follows the scroll and marks the day being read with colour and weight. There is no previous or next pager.
 - **Actions.** Solid ink button for the primary action. Chips and toggles show selection with contrast and weight.
 - **End of a day.** One row under a rule: an italic prompt (“What did you make?” or “What stood out to you?”), then `Copy for X · Copy for LinkedIn · Message Abdi ↗` and a bordered **Mark as done** toggle on the right (**✓ Done** when set). Progress keys are unchanged.
 - **Tool and budget.** No floating bar. Each project opens with one muted line (`Using ChatGPT · Low compute. …  Change`). **Change** opens the single `#setup` popover with the tool picker, the budget dial and **Done**. Escape or a click outside closes it.
@@ -98,7 +99,7 @@ The cover replaces the old canvas drawing with four stick figures (`.stage` in `
 ## Before handoff
 
 - Check narrow and wide layouts, both editions, long titles and larger text.
-- Scroll a whole day, then use the pager and the chapter index. Follow a direct chapter link (`#day-07`) and a legacy one (`#builder/03`). Switch tracks mid-day and reload.
+- Scroll from the cover through several days, then use the chapter index. Follow a direct chapter link (`#day-07`) and a legacy one (`#builder/03`). Switch tracks mid-day and reload.
 - Confirm the last word and the last drawing are complete before the page ends.
 - Turn on reduced motion and check nothing is missing. Check `npm test` and `npm run build`.
 - Keep the first viewport readable on load.

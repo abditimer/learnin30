@@ -85,6 +85,9 @@ footer { text-align:center; padding:44px 0; font-size:19px }
 .action { background:var(--ink); color:var(--paper); padding:11px 18px; font:15px system-ui,sans-serif }
 .action:hover { background:var(--accent); color:var(--paper) }
 .experiment [role=status] { font:14px system-ui,sans-serif; margin-left:8px }
+article .tldr { margin:1.2em auto; text-align:center; text-wrap:balance }
+.tldr h3 { margin:0 0 6px; font:600 13px/1.4 var(--sans); letter-spacing:.12em; color:var(--accent) }
+.tldr p { margin:0; font-size:clamp(19px,2vw,22px); line-height:1.4 }
 .lesson ol { padding-left:1.3em }
 .lesson li { padding-left:.25em; margin:.45em 0 }
 .lesson li::marker { color:var(--accent) }
@@ -124,7 +127,7 @@ footer { text-align:center; padding:44px 0; font-size:19px }
 .copy-options .complete { margin-left:auto; padding:0 14px; border:1px solid var(--rule); border-radius:var(--radius) }
 .copy-options .complete[aria-pressed=true] { color:var(--accent); border-color:currentColor; font-weight:600 }
 .brief small { font:14px/1.5 var(--sans) }
-.brief textarea { width:100%; min-height:9em; font:16px/1.4 system-ui; color:inherit; background:var(--vellum); border:1px solid var(--rule) }
+.brief textarea, .assignment textarea { width:100%; min-height:9em; font:16px/1.4 system-ui; color:inherit; background:var(--vellum); border:1px solid var(--rule) }
 .routes { margin:6px 0 0; font-size:20px }
 .routes dd { margin:3px 0 15px }
 .guide { width:min(850px,91%); margin:32px auto 82px }
@@ -178,7 +181,7 @@ header button[aria-pressed=true] svg { color:var(--accent) }
   header nav { justify-content:space-between; padding:0 4vw; gap:10px }
 }
 @media(max-width:820px) {
-  header nav { display:grid; grid-template-columns:auto auto auto auto; height:auto; padding:8px 3vw 4px; gap:6px 0 }
+  header nav { display:grid; grid-template-columns:repeat(3,1fr); height:auto; padding:8px 3vw 4px; gap:6px 0 }
   header nav { height:60px }
   .days { top:60px }
   .info-index { top:54px }
@@ -213,7 +216,7 @@ header button[aria-pressed=true] svg { color:var(--accent) }
 .dock .done { font:15px var(--sans); min-height:44px; padding:0 16px; border-radius:var(--radius); background:var(--ink); color:var(--paper) }
 .dock .done:hover { background:var(--accent); color:var(--paper) }
 .budget {
-  display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; font:14px/1.4 system-ui,sans-serif;
+  max-width:420px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; font:14px/1.4 system-ui,sans-serif;
   padding-left:24px; border-left:1px solid var(--rule);
 }
 .budget label { font-weight:500 }
@@ -230,19 +233,21 @@ header button[aria-pressed=true] svg { color:var(--accent) }
   border-radius:50%; background:var(--accent); border:2px solid var(--paper);
   box-shadow:0 1px 4px color-mix(in srgb,var(--ink) 27%,transparent); transform:translateX(calc(37px * var(--stop,0)));
 }
-.level { width:54px; text-align:left }
-.pounds { min-width:70px; text-align:left; color:var(--accent); font-weight:600; white-space:nowrap }
-.pounds span { display:inline-block }
+.level { text-align:left; color:var(--accent); font-weight:600 }
 #budget-note { flex-basis:100%; font-size:13px; color:var(--muted) }
-.budget-tip { font:15px/1.5 var(--sans); color:var(--muted) }
+.budget-tip { display:flex; align-items:center; justify-content:space-between; gap:8px; font:15px/1.5 var(--sans); color:var(--muted); border-bottom:1px solid var(--rule) }
+.assignment .prompt { margin:12px 0 18px }
+.copy-prompt { border-radius:var(--radius); min-height:44px; max-width:100% }
+.assignment small { font:14px var(--sans); color:var(--muted); margin-left:8px }
+.check strong { color:var(--accent); font:600 15px var(--sans); margin-right:6px }
+.example { margin:0; border-top:1px solid var(--rule); font-size:inherit }
+.example > summary, .routes > summary { padding:8px 0; font-size:20px; min-height:44px }
+.project .routes { margin:0 }
+.project + .lesson[hidden] + .brief { margin-top:16px }
+.byline { font:14px/1.5 var(--sans); color:var(--muted) }
 .budget-tip button { color:var(--ink); text-decoration:underline; text-decoration-color:var(--accent); min-height:44px; padding:0 4px }
 @media(prefers-reduced-motion:no-preference) {
   .knob { transition:transform .18s ease-out }
-  @keyframes pop {
-    from { opacity:0; transform:translateY(5px) scale(.6) }
-    55% { transform:translateY(-5px) scale(1.25) }
-    to { opacity:1; transform:none }
-  }
 }
 @media(max-width:820px) {
   .days a,.days span { flex:0 0 12%; width:auto; line-height:34px; border:0; font-size:17px }
@@ -369,6 +374,26 @@ header button[aria-pressed=true] svg { color:var(--accent) }
 }
 
 /* Reader preferences. */
+header .theme-toggle {
+  flex-direction:row; justify-content:center; gap:6px;
+  min-width:44px; min-height:44px; padding:0 12px;
+  border:1px solid var(--rule); border-radius:var(--radius);
+  font:14px/1 var(--sans); color:var(--ink); text-decoration:none;
+}
+header .theme-toggle[aria-pressed=true] { color:var(--ink); text-decoration:none }
+header .theme-toggle[aria-pressed=true] svg { color:var(--accent) }
+header .theme-toggle svg { width:16px; height:16px }
+@media(min-width:821px) {
+  header:not(.info-header) .theme-toggle {
+    position:absolute; right:clamp(12px,3vw,32px); top:50%; transform:translateY(-50%);
+  }
+}
+@media(max-width:820px) {
+  header:not(.info-header) { display:flex; align-items:center; padding-right:2vw }
+  header:not(.info-header) nav { flex:1; min-width:0 }
+  header .theme-toggle { padding:0 10px }
+  header .theme-toggle .theme-label { display:none }
+}
 .prefs { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:20px }
 .prefs button {
   min-height:44px; padding:0 16px; border:1px solid var(--rule); border-radius:var(--radius);
@@ -395,22 +420,20 @@ html[data-motion=reduce] [data-reveal] { opacity:1; translate:none; transition:n
   :is(.cut,.read,.plate) { --p:1 !important }
 }
 
-/* Cover: four tracks as small paper-ink figures, a line to Day 1 */
+/* Cover: three tracks as small paper-ink figures, a line to Day 1 */
 .stage {
-  position:relative; width:min(760px,100%); margin:clamp(14px,3vh,34px) auto clamp(16px,3vh,28px);
-  display:grid; grid-template-columns:repeat(4,1fr);
+  position:relative; width:min(620px,100%); margin:clamp(14px,3vh,34px) auto clamp(16px,3vh,28px);
+  display:grid; grid-template-columns:repeat(3,1fr);
 }
 .pick { display:block; padding:6px 4px 0; text-align:center; border-radius:var(--radius) }
 .pick .fig, button.pick svg.fig { display:block; width:min(130px,100%); height:auto; margin:0 auto; overflow:visible; stroke:var(--ink); stroke-width:3 }
 .pick .name { display:block; margin-top:4px; font-size:clamp(18px,2.4vw,24px); line-height:1.2; color:var(--muted); text-decoration:underline 2px transparent; text-underline-offset:7px }
-.pick .verb { display:block; font:clamp(11px,1.5vw,13px)/1.35 var(--sans); color:var(--muted); min-height:2.7em; padding:2px 2px 0 }
+.pick .verb { display:block; font:clamp(11px,1.5vw,13px)/1.35 var(--sans); color:var(--muted); min-height:2.7em; padding:10px 2px 0 }
 .pick[aria-pressed=true] .name { color:var(--ink); text-decoration-color:var(--accent) }
 .pick[aria-pressed=true] .verb { color:var(--ink) }
 .pick:hover .name { color:var(--accent) }
 .fig { stroke:var(--ink); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; fill:none }
 .fig .head { fill:var(--paper) }
-.fig .hat, .fig .shirt, .fig .hair { stroke:var(--accent) }
-.fig .hat { fill:var(--accent) }
 .fig .desk { stroke:var(--muted) }
 .fig .screen, .fig .phone { fill:var(--vellum) }
 .fig .code { stroke:var(--accent); stroke-width:2.4 }
@@ -422,12 +445,9 @@ html[data-motion=reduce] [data-reveal] { opacity:1; translate:none; transition:n
 .down { display:block; margin-top:0; padding:12px 22px; border:0; border-radius:var(--radius); background:var(--ink); color:var(--paper) }
 .down:hover { background:var(--accent); color:var(--paper) }
 #introduction { margin-top:clamp(10px,2vh,22px) }
-.cover .credit { max-width:48ch; text-wrap:balance }
+.cover .credit { max-width:36ch; text-wrap:balance }
 
 /* One short loop per figure, only for the chosen or hovered one */
-@keyframes wave { 0%,100% { rotate:0deg } 30%,70% { rotate:-140deg } 50% { rotate:-115deg } }
-@keyframes wave2 { 0%,100% { rotate:0deg } 30%,70% { rotate:140deg } 50% { rotate:115deg } }
-@keyframes swing { 0%,100% { rotate:0deg } 50% { rotate:18deg } }
 @keyframes hop { 0%,100% { translate:0 0 } 50% { translate:0 -3px } }
 @keyframes type { 0%,100% { translate:0 0 } 50% { translate:0 -3px } }
 @keyframes write { 0% { scale:0 1 } 55%,100% { scale:1 1 } }
@@ -445,19 +465,13 @@ html[data-motion=reduce] [data-reveal] { opacity:1; translate:none; transition:n
 .fig .book .page { transform-origin:60px 66px }
 .fig .code { transform-box:fill-box; transform-origin:left center }
 :is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true]) .fig :is(.person,.dancer,.book,.code,.note,.arm,.leg,.head,.body,.page) { animation-duration:1.3s; animation-iteration-count:infinite; animation-timing-function:ease-in-out }
-:is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true]) .person.a .arm.r { animation-name:wave }
-:is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true]) .person.b .arm.l { animation-name:wave2; animation-delay:.4s }
-:is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true]) .person.c .arm.r { animation-name:swing; animation-delay:.2s }
-:is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true]) .person .head { animation-name:hop }
-:is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true]) .person.b .head { animation-delay:.3s }
-:is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true]) .person.c .head { animation-delay:.6s }
-:is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true]) [data-pick=builder] .arm { animation-name:type; animation-duration:.45s }
-:is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true]) [data-pick=builder] .arm.r { animation-delay:.22s }
+:is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true])[data-pick=builder] .arm { animation-name:type; animation-duration:.45s }
+:is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true])[data-pick=builder] .arm.r { animation-delay:.22s }
 :is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true]) .code { animation-name:write; animation-duration:1.8s; animation-timing-function:steps(8,end) }
 :is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true]) .c2 { animation-delay:.4s }
 :is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true]) .c3 { animation-delay:.8s }
 :is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true]) .book .page { animation-name:flip; animation-duration:2s }
-:is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true]) [data-pick=researcher] .head { animation-name:hop; animation-duration:2s }
+:is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true])[data-pick=researcher] .head { animation-name:hop; animation-duration:2s }
 :is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true]) .dancer .body { animation-name:sway; animation-duration:.9s }
 :is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true]) .dancer .arm.l { animation-name:raise; animation-duration:.9s }
 :is(.pick:hover,.pick:focus-visible,.pick[aria-pressed=true]) .dancer .arm.r { animation-name:raise2; animation-duration:.9s }
@@ -468,7 +482,6 @@ html[data-motion=reduce] [data-reveal] { opacity:1; translate:none; transition:n
 @media(prefers-reduced-motion:reduce) { .fig * { animation:none !important } }
 html[data-motion=reduce] .fig * { animation:none !important }
 @media(max-width:540px) {
-  .stage { grid-template-columns:repeat(4,1fr) }
   .pick .verb { display:none }
 }
 

@@ -17,6 +17,13 @@ for (let n=1; n<=31; n++) {
   for (const field of ['summary', 'challenge', 'online', 'local', 'paid']) {
     if (!guide[field]?.trim()) throw Error('Missing ' + field + ' for day ' + id)
   }
+  if (guide.scopes !== undefined) {
+    for (const level of ['low', 'medium', 'high']) {
+      if (typeof guide.scopes?.[level] !== 'string' || !guide.scopes[level].trim()) {
+        throw Error('Missing ' + level + ' build scope for day ' + id)
+      }
+    }
+  }
   const opening = source + '/opening.html'
   lessons[id] = {
     guide,
@@ -24,17 +31,17 @@ for (let n=1; n<=31; n++) {
     opening: existsSync(opening) ? readFileSync(opening, 'utf8') : '',
     interactive: existsSync(source + '/experiment.js')
   }
-  const tracks = ['user','builder','researcher']
-  const rogueFile = ['rogue.html', 'rouge.html'].find(file => existsSync(source + '/' + file))
+  const tracks = ['builder','researcher']
+  const storyFile = ['discover.html', 'rogue.html', 'rouge.html'].find(file => existsSync(source + '/' + file))
   for (const track of tracks) {
     const lesson = readFileSync(source+'/'+track+'.html','utf8')
     lessons[id][track] = lesson
     if (!lesson.includes('https://')) throw Error('Missing further reading in '+source+'/'+track)
   }
-  if (rogueFile) {
-    const story = readFileSync(source + '/' + rogueFile, 'utf8')
-    if (!story.includes('https://')) throw Error('Missing further reading in '+source+'/'+rogueFile)
-    lessons[id].rogue = story
+  if (storyFile) {
+    const story = readFileSync(source + '/' + storyFile, 'utf8')
+    if (!story.includes('https://')) throw Error('Missing further reading in '+source+'/'+storyFile)
+    lessons[id].discover = story
   }
   cpSync(source,out+'/'+id,{recursive:true})
 }

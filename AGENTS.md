@@ -54,44 +54,40 @@ Example assignment for a single day
 
 Use the private curriculum and existing guide when available. If the studio is missing, keep unpublished writing out of the public repo. The day editor owns `guide.json` (plain text fields `summary`, `challenge`, `online`, `local`, `paid`), optional `opening.html`, optional `experiment.js` and shared assets. Add `title.txt` once the three required fragments exist. Its presence triggers preview validation.
 
-Follow these four formats wherever the earlier January plan describes three tracks. Every fragment needs a relevant HTTPS link. Use reviewed HTML, start subheadings at h3, keep IDs unique across days and profiles, and link assets from the site root using the day directory.
+Follow these three formats. Every fragment needs a relevant HTTPS link. Use reviewed HTML, start subheadings at h3, keep IDs unique across days and profiles, and link assets from the site root using the day directory.
 
-### Everyday and Builder
+### Builder
 
-Plan 30 daily projects and a Day 31 showcase. Everyday (`user.html`) welcomes people across sales, operations, art and daily life. Rotate contexts, explain unfamiliar words and offer a free path without coding.
+Days 01–30 are a shared challenge. Abdi builds his own version alongside readers using the same brief. Choose one small thing to make with an AI and one important AI concept the reader can see in action. Rotate contexts across sales, operations, art and daily life. Day 31 is a showcase of three existing pieces with one 60-second demo, including a mistake and fix. A private showing counts.
 
-Builder (`builder.html`) gives developers a daily stretch. Start with a `<p data-challenge>` that poses a technical question with room for several builds. Let readers choose the output, stack and test. Put runnable source, a specific failure case and Abdi’s route inside optional “Build with me” details. The example is one possible approach.
+- Write a one or two sentence `summary` naming the result and concept. The site shows it as Today’s challenge before the illustration. Write `challenge` as a short brief readers can give their own AI. Include a concrete test with an observable outcome. Use a plain text `test` field for a separate Try it line. The site copies this with the prompt, scope and budget. Leave room for different solutions.
+- Supply the three build sizes below. The site displays the brief and chosen scope. In `builder.html`, help readers personalise, test and save their result. Explain the concept through what they observed and link to a useful source. When both scopes and an opening are present, the site groups the opening and Builder fragment in the optional worked example. Keep the core challenge and test self-contained. Keep it short. No fixed heading sequence or compulsory tutorial, custom demo or starter app. Label any supplied simulation clearly.
+- Abdi records his tool, budget, result and one thing he changed. Use his actual attempt for any comparison. Keep draft records private and never invent an outcome. Readers may share or keep their work private.
 
-1. **The idea** introduces one concept in plain language.
-2. **Today's project** takes most of the space. Show a working example, provide a starting input or file, guide Everyday readers to a clear finish line and let Builders define their own. Let readers personalise and save the result.
-3. **What happened?** connects the result and its limitations to the opening idea.
-4. **So what?** gives one concrete use beyond this project.
-5. **Keep going** offers a variation and a useful resource.
-
-### Researcher and Rogue
+### Researcher and Discover
 
 Choose these independently of the project, including on Day 31. Keep each entry to one or two lines followed by a direct link.
 
 - **Researcher** (`researcher.html`) is a reading club. Choose one timely or influential paper, explain what makes it interesting now and link to the paper. No required notebook, replication or assignment.
-- **Rogue** is for readers who want to be convinced. Vary the topics freely and welcome Abdi’s own finds. Lead with one surprising, verified use of AI and link to the article or video that shows it. Check the original source and distinguish a partial result from solving the whole problem.
+- **Discover** is for readers who want to be convinced. Vary the topics freely and welcome Abdi’s own finds. Lead with one surprising, verified use of AI and link to the article or video that shows it. Check the original source and distinguish a partial result from solving the whole problem.
 
-Use **Rogue** in copy, `rogue.html` for stories and `rogue` for the track key. Preserve older links and saved progress. Test a day with a story and a legacy day without one. Verify the fallback and hidden completion control.
+Use **Discover** in copy, `discover.html` for stories and `discover` for the track key. Preserve legacy rogue and rouge filenames, links and saved progress as read fallbacks. Test a day with a story and a legacy day without one. Verify the fallback and hidden completion control.
 
 ### Interface and discussion
 
-- Show the tool chooser, compute slider, budget guidance and interactive demos only on Everyday and Builder. When switching to Researcher or Rogue, omit project instructions and demos, including shared openings and experiment scripts.
+- Show the tool chooser, token budget slider, budget guidance and interactive demos only on Builder. When switching to Researcher or Discover, omit project instructions and demos, including shared openings and experiment scripts.
 - End **every track** with a short invitation to share on X, discuss on LinkedIn or message Abdi directly. Keep these controls separate from the one or two lines of reading copy. Invite project readers to share what they made and other readers to share their thoughts. Use verified destinations and let readers decide whether to post.
 - Keep completion voluntary and progress separate per track. Check the controls and discussion links after switching tracks on desktop and mobile.
 
-### Optional compute budgets for projects
+### Token budgets for projects
 
-Keep one learning goal across budget levels. Add variations only when compute changes the experience.
+For Days 01–30 add a `scopes` object to `guide.json` with three plain text fields. Each describes a bigger version of the same project with the same concept and core test. Each is complete on its own. Extra runs alone do not count as a bigger build.
 
-- **Low** uses a small input, one short run or supplied outputs for inspection.
-- **Medium** repeats the test with several inputs or a second model.
-- **High** expands the sample or runs a larger experiment with a stated time or spend limit.
+- `low` (2,000 tokens). Aim for 5–15 minutes in a free browser chat without coding. Save one useful thing, such as a self-contained HTML page made with ChatGPT.
+- `medium` (10,000 tokens). Add a meaningful capability such as editable inputs, saved state or export.
+- `high` (50,000 tokens). Make a complete tool someone else can use. Offer deployment where useful, with a local stopping point. Describe account, hosting, cost, privacy and shutdown steps before any live work.
 
-Say what extra compute buys, what hardware or account is needed and how to stop. Keep a low-compute route. Online, local and paid describe tool access separately. Keep the three slider stops aligned with the chapter guidance in `site/app.js`.
+These are suggested totals for prompts and replies including revisions. Set limits in the chosen tool. When usage is hidden, follow the scope and stop once the test passes. Online, local and paid describe access separately. Keep the slider in `site/app.js`, tool guide and docs aligned. Legacy guides can omit `scopes`. Day 31 needs no new build or token target.
 
 ## Help readers get started
 

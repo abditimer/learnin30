@@ -12,6 +12,21 @@ export function socialPosts(id, title, guide, published) {
   return { X: short, LinkedIn: long }
 }
 
+export async function copyText(section, text) {
+  const status = section.querySelector('[role=status]')
+  const fallback = section.querySelector('textarea')
+  fallback.hidden = true
+  try {
+    await navigator.clipboard.writeText(text)
+    status.textContent = 'Copied.'
+  } catch {
+    fallback.value = text
+    fallback.hidden = false
+    fallback.select()
+    status.textContent = 'Copy the selected text.'
+  }
+}
+
 export function addBrief(section, id, title, guide, published, projectMode) {
   section.className = 'discussion brief'
   section.innerHTML = `
@@ -20,24 +35,11 @@ export function addBrief(section, id, title, guide, published, projectMode) {
     <small role="status"></small>
     <textarea readonly hidden aria-label="Post to copy"></textarea>`
   const posts = socialPosts(id, title, guide, published)
-  const status = section.querySelector('[role=status]')
-  const fallback = section.querySelector('textarea')
   for (const [name, post] of Object.entries(posts)) {
     const button = document.createElement('button')
     button.textContent = 'Copy for ' + name
     button.className = 'copy'
-    button.onclick = async () => {
-      fallback.hidden = true
-      try {
-        await navigator.clipboard.writeText(post)
-        status.textContent = name + ' text copied.'
-      } catch {
-        fallback.value = post
-        fallback.hidden = false
-        fallback.select()
-        status.textContent = 'Copy the selected text.'
-      }
-    }
+    button.onclick = () => copyText(section, post)
     section.querySelector('.copy-options > a').before(button)
   }
 }

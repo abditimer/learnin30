@@ -223,34 +223,60 @@ export function refresh() {
 }
 
 // ---- reader preferences: night edition and reduced motion -------------------
+const MOON = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>'
+const SUN = '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>'
+
 function addControls() {
+  const header = document.querySelector('header')
+  if (header && !header.querySelector('.theme-toggle')) {
+    const toggle = document.createElement('button')
+    toggle.type = 'button'
+    toggle.className = 'theme-toggle'
+    toggle.dataset.pref = 'theme'
+    header.append(toggle)
+  }
   const host = document.querySelector('footer') || document.querySelector('main')
-  if (!host || host.querySelector('.prefs')) return
-  const bar = document.createElement('div')
-  bar.className = 'prefs'
-  bar.innerHTML = '<button type="button" data-pref="theme"></button><button type="button" data-pref="motion"></button>'
-  host.append(bar)
-  const [theme, motion] = bar.children
+  if (host && !host.querySelector('.prefs')) {
+    const bar = document.createElement('div')
+    bar.className = 'prefs'
+    bar.innerHTML = '<button type="button" data-pref="theme"></button><button type="button" data-pref="motion"></button>'
+    host.append(bar)
+  }
+  const themeButtons = document.querySelectorAll('[data-pref="theme"]')
+  const motion = document.querySelector('[data-pref="motion"]')
   const sync = () => {
     const night = root.dataset.theme === 'night'
-    theme.textContent = night ? 'Night edition' : 'Paper edition'
-    theme.setAttribute('aria-pressed', String(night))
-    motion.textContent = reduced() ? 'Motion reduced' : 'Reduce motion'
-    motion.setAttribute('aria-pressed', String(reduced()))
-    motion.disabled = reduceQuery.matches
-    motion.title = reduceQuery.matches ? 'Your system already asks for reduced motion' : ''
+    for (const btn of themeButtons) {
+      if (btn.classList.contains('theme-toggle')) {
+        btn.innerHTML = (night ? SUN : MOON) + `<span class="theme-label">${night ? 'Light' : 'Dark'}</span>`
+        btn.setAttribute('aria-label', night ? 'Switch to light mode' : 'Switch to dark mode')
+      } else {
+        btn.textContent = night ? 'Night edition' : 'Paper edition'
+      }
+      btn.setAttribute('aria-pressed', String(night))
+    }
+    if (motion) {
+      motion.textContent = reduced() ? 'Motion reduced' : 'Reduce motion'
+      motion.setAttribute('aria-pressed', String(reduced()))
+      motion.disabled = reduceQuery.matches
+      motion.title = reduceQuery.matches ? 'Your system already asks for reduced motion' : ''
+    }
   }
-  theme.onclick = () => {
-    write('2027/theme', root.dataset.theme === 'night' ? 'paper' : 'night')
-    applyPrefs()
-    sync()
-    document.dispatchEvent(new Event('themechange'))
+  for (const btn of themeButtons) {
+    btn.onclick = () => {
+      write('2027/theme', root.dataset.theme === 'night' ? 'paper' : 'night')
+      applyPrefs()
+      sync()
+      document.dispatchEvent(new Event('themechange'))
+    }
   }
-  motion.onclick = () => {
-    write('2027/motion', reduced() ? 'full' : 'reduce')
-    applyPrefs()
-    sync()
-    document.dispatchEvent(new Event('motionchange'))
+  if (motion) {
+    motion.onclick = () => {
+      write('2027/motion', reduced() ? 'full' : 'reduce')
+      applyPrefs()
+      sync()
+      document.dispatchEvent(new Event('motionchange'))
+    }
   }
   reduceQuery.addEventListener('change', () => { applyPrefs(); sync() })
   sync()

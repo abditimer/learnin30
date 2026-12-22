@@ -1,5 +1,5 @@
 import { picker } from './tools.js'
-import { addBrief, addRoutes } from './brief.js'
+import { addBrief, addRoutes, copyText } from './brief.js'
 import edition from './edition.js'
 import { plateHTML } from './plates.js'
 import './paper.js'
@@ -14,30 +14,27 @@ window.addEventListener('pageshow', event => {
 })
 
 const tracks = {
-  user: {
-    outcome: 'Try AI at work or at home: shape a pitch, plan a busy week or bring a sketch to life. No coding, 5–15 minutes a day.'
-  },
   builder: {
-    outcome: 'A daily stretch for developers. I’ll bring the challenge; choose your own stack and build with me. 20–45 minutes a day.'
+    outcome: 'Build with me. I’ll tackle the same challenge each day. Choose a token budget and bring your AI. A single HTML file counts.'
   },
-  rogue: {
-    outcome: 'An unexpected AI find every day. Watch a clip or open a story and see for yourself. About a minute a day.'
+  discover: {
+    outcome: 'Each day I’ll share one surprising use of AI. Take a minute to watch a demo or read the story behind it.'
   },
   researcher: {
-    outcome: 'One paper a day. Read with me: a new result or the paper that started the debate.'
+    outcome: 'Read a paper with me each day. I’ll share why I picked it, from new results to the work that started a debate.'
   }
 }
 
-const trackNames = { user: 'an Everyday user', builder: 'a Builder', researcher: 'a Researcher', rogue: 'a Rogue' }
+const trackNames = { builder: 'Builder', researcher: 'Researcher', discover: 'Discover' }
 const chapters = document.querySelector('#chapters')
 const margin = document.querySelector('.margin')
 const buttons = document.querySelectorAll('[data-mode]')
-const legacy = location.hash.match(/^#(user|builder|researcher|rogue|rouge)(?:\/(\d\d))?$/)
+const legacy = location.hash.match(/^#(user|builder|researcher|discover|rogue|rouge)(?:\/(\d\d))?$/)
 const saved = legacy?.[1] || localStorage.getItem('2027/mode')
-const normalized = saved === 'rouge' ? 'rogue' : saved
-let mode = Object.hasOwn(tracks, normalized) ? normalized : 'user'
+const normalized = ['rogue', 'rouge'].includes(saved) ? 'discover' : saved
+let mode = Object.hasOwn(tracks, normalized) ? normalized : 'builder'
 
-// The four figures on the cover choose a track exactly as the header buttons do,
+// The three figures on the cover choose a track exactly as the header buttons do,
 // so the header's track buttons step aside while the cover is showing.
 const stage = document.querySelector('.stage')
 for (const pick of stage.querySelectorAll('[data-pick]')) {
@@ -51,6 +48,7 @@ for (const id of Object.keys(edition.lessons).sort()) {
   article.dataset.day = id
   article.dataset.fold = Number(id) % 2 ? 'h' : 'v'
   article.innerHTML = `<p class="day">Day ${id}</p><h2></h2>
+    <section class="tldr" hidden><h3></h3><p></p></section>
     ${plateHTML(id)}
     <div class="project" hidden></div>
     <div class="lesson"></div>
@@ -107,13 +105,18 @@ if (first) {
 }
 
 function progressKey(id) {
-  return '2027/' + mode + '/' + id
+  return '2027/' + (mode === 'builder' ? 'project' : mode) + '/' + id
 }
 
 function savedProgress(id) {
   const value = localStorage.getItem(progressKey(id))
-  if (value !== null || mode !== 'rogue') return value
-  return localStorage.getItem('2027/rouge/' + id)
+  if (value !== null) return value
+  // An explicit undo in the merged track takes priority over either old mark.
+  if (mode === 'builder') {
+    return ['user', 'builder'].some(key => localStorage.getItem('2027/' + key + '/' + id) === 'yes') ? 'yes' : 'no'
+  }
+  if (mode !== 'discover') return null
+  return localStorage.getItem('2027/rogue/' + id) ?? localStorage.getItem('2027/rouge/' + id)
 }
 
 function showProgress(article) {
@@ -147,7 +150,17 @@ function connectDemo(frame) {
     syncDemo(frame)
     function resize() {
       const height = Math.ceil(body.getBoundingClientRect().height)
-      if (height) frame.style.height = height + 'px'
+      if (!height || frame.style.height === height + 'px') return
+      // A first visit from a reading track loads earlier demos after the jump.
+      // Keep the same place if the browser hasn't anchored it automatically.
+      const anchor = frame.getBoundingClientRect().bottom <= 0
+        ? chapters.children[readingPosition() - 1] : null
+      const before = anchor?.getBoundingClientRect().top
+      frame.style.height = height + 'px'
+      if (anchor) {
+        const delta = anchor.getBoundingClientRect().top - before
+        if (delta) scrollBy({top:delta, behavior:'instant'})
+      }
     }
     resize()
     size = new ResizeObserver(resize)
@@ -156,28 +169,51 @@ function connectDemo(frame) {
 }
 
 function openProject(project, id, lesson) {
-  project.innerHTML = lesson.opening
-  if (project.firstElementChild?.textContent.trim() !== 'The idea') {
-    project.insertAdjacentHTML('afterbegin', '<h3>The idea</h3><p></p>')
-    project.firstElementChild.nextElementSibling.textContent = lesson.guide.summary
+  const { guide } = lesson
+  if (id === '31') {
+    const brief = document.createElement('p')
+    brief.textContent = guide.challenge
+    project.append(brief)
+  } else {
+    project.innerHTML = `
+      <div class="assignment">
+        <div class="budget-tip"><span></span><button type="button" popovertarget="setup">Change</button></div>
+        <p class="prompt"></p>
+        <button class="action copy-prompt" type="button">Copy prompt</button>
+        <small role="status"></small>
+        <textarea readonly hidden aria-label="Prompt to copy"></textarea>
+        <p class="check"><strong>Try it</strong> <span></span></p>
+      </div>`
+    project.querySelector('.check span').textContent = guide.test || 'Change one input, check the result and save your version.'
   }
-  project.querySelector(':scope > p')?.classList.add('takeaway')
-  const lab = project.querySelector(':scope > .experiment')
-  const heading = document.createElement('h3')
-  heading.textContent = 'Today’s project'
-  const budget = document.createElement('p')
-  budget.className = 'budget-tip'
-  budget.innerHTML = '<span></span> <button type="button" popovertarget="setup">Change</button>'
-  project.insertBefore(heading, lab)
-  project.insertBefore(budget, lab)
+  if (lesson.opening.trim()) {
+    const example = document.createElement('details')
+    example.className = 'example'
+    example.innerHTML = '<summary>Explore a worked example</summary>' + lesson.opening
+    example.querySelector(':scope > p')?.classList.add('takeaway')
+    if (guide.scopes && id !== '31') {
+      const walkthrough = document.createElement('div')
+      walkthrough.className = 'lesson'
+      walkthrough.innerHTML = lesson.builder
+      example.append(walkthrough)
+    }
+    example.ontoggle = () => {
+      if (!example.open) {
+        for (const frame of example.querySelectorAll('iframe.playground')) {
+          frame.contentDocument?.dispatchEvent(new Event('projecthidden'))
+        }
+      }
+    }
+    project.append(example)
+  }
+  addRoutes(project, id, guide)
   for (const frame of project.querySelectorAll('iframe.playground')) connectDemo(frame)
-  addRoutes(project, id, lesson.guide)
   if (lesson.interactive) import('./' + id + '/experiment.js')
 }
 
 function displayMode() {
   localStorage.setItem('2027/mode', mode)
-  const projectMode = mode === 'user' || mode === 'builder'
+  const projectMode = mode === 'builder'
   if (!projectMode && dock.matches(':popover-open')) dock.hidePopover()
   const track = tracks[mode]
   document.querySelector('.outcome').textContent = track.outcome
@@ -186,12 +222,12 @@ function displayMode() {
     pick.setAttribute('aria-pressed', String(pick.dataset.pick === mode))
   }
   const start = document.querySelector('.down')
-  if (start.dataset.day) start.textContent = 'Day ' + Number(start.dataset.day) + ' as ' + trackNames[mode] + '  →'
+  if (start.dataset.day) start.textContent = 'Day ' + Number(start.dataset.day) + ' · ' + trackNames[mode] + '  →'
   for (const button of buttons) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode))
   }
   for (const article of chapters.children) {
-    const content = article.querySelector('.lesson')
+    const content = article.querySelector(':scope > .lesson')
     const id = article.dataset.day
     const lesson = edition.lessons[id]
     const fragment = lesson[mode]
@@ -201,16 +237,18 @@ function displayMode() {
         frame.contentDocument?.dispatchEvent(new Event('projecthidden'))
       }
     }
+    const tldr = article.querySelector('.tldr')
+    tldr.hidden = !projectMode
+    tldr.querySelector('h3').textContent = id === '31' ? 'The showcase' : 'Today’s challenge'
+    tldr.querySelector('p').textContent = projectMode ? lesson.guide.summary : ''
     project.hidden = !projectMode
     if (projectMode && !project.hasChildNodes()) {
       openProject(project, id, lesson)
     }
-    content.innerHTML = fragment ?? '<p>Rogue is unavailable for this day. Choose another track above to continue.</p>'
-    project.querySelector('[data-challenge]')?.remove()
-    const challenge = content.querySelector('[data-challenge]')
-    if (mode === 'builder' && challenge) project.prepend(challenge)
+    content.hidden = projectMode && !!project.querySelector('.example > .lesson')
+    content.innerHTML = content.hidden ? '' : fragment ?? '<p>Discover is unavailable for this day. Choose another track above to continue.</p>'
     const heading = content.querySelector('h3')
-    const title = projectMode ? lesson.title : heading?.textContent || 'Rogue'
+    const title = projectMode ? lesson.title : heading?.textContent || 'Discover'
     if (!projectMode) heading?.remove()
     article.querySelector('h2').textContent = title
     margin.querySelector(`[href="#day-${id}"]`).setAttribute('aria-label', 'Day ' + Number(id) + ' · ' + title)
@@ -225,7 +263,7 @@ function displayMode() {
     complete.hidden = !fragment
     showProgress(article)
   }
-  showBudget(false)
+  showBudget()
   document.dispatchEvent(new Event("modechange"))
 }
 
@@ -264,44 +302,48 @@ for (const button of buttons) {
     if (button.dataset.mode === mode) return
     // The text changes with the track, so keep the reader on the same day.
     const current = chapters.children[readingPosition() - 1]
-    const reading = current && current.getBoundingClientRect().top < 100
     mode = button.dataset.mode
     displayMode()
-    if (reading) current.scrollIntoView({behavior:'instant'})
+    current?.scrollIntoView({behavior:'instant'})
     updateMargin()
   }
 }
 
 const budgets = [
-  ['Low', '£', 'Try one example with a free tool.'],
-  ['Medium', '££', 'Change one input and compare two runs.'],
-  ['High', '£££££', 'Set a spending limit, then test five examples across two models.']
+  ['Low', '2,000', 'Ask for one small file you can open and test.'],
+  ['Medium', '10,000', 'Add one useful feature and test it with a second example.'],
+  ['High', '50,000', 'Build a complete app. Test locally before optional deployment.']
 ]
 const slider = document.querySelector('#budget')
 slider.value = localStorage.getItem('2027/budget') ?? '0'
-function showBudget(animate) {
-  const [level, signs, tip] = budgets[slider.valueAsNumber]
+function showBudget() {
+  const [level, tokens, tip] = budgets[slider.valueAsNumber]
+  const label = level + ' · ' + tokens + ' tokens'
   localStorage.setItem('2027/budget', slider.value)
-  slider.setAttribute('aria-valuetext', level)
+  slider.setAttribute('aria-valuetext', label)
   slider.parentElement.style.setProperty('--stop', slider.value)
-  document.querySelector('.level').textContent = level
-  document.querySelector('#budget-note').textContent = tip
-  const pounds = document.querySelector('.pounds')
-  pounds.replaceChildren()
-  for (const sign of signs + (level === 'High' ? '🔥' : '')) {
-    const glyph = document.createElement('span')
-    glyph.textContent = sign
-    if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      glyph.style.animation = 'pop 340ms ' + pounds.childElementCount * 40 + 'ms both'
-    }
-    pounds.append(glyph)
-  }
+  document.querySelector('.level').textContent = label
+  document.querySelector('#budget-note').textContent = tip + ' Aim for this total across prompts and replies. If usage is hidden, follow the build description. Set any spending limit in your tool.'
   for (const note of chapters.querySelectorAll('.budget-tip span')) {
-    note.textContent = 'Using ' + picker.value + ' · ' + level + ' compute. ' + tip
+    const id = note.closest('article').dataset.day
+    const guide = edition.lessons[id].guide
+    const scope = guide.scopes?.[level.toLowerCase()] ?? tip
+    note.textContent = picker.value + ' · ' + label
+    const assignment = note.closest('.assignment')
+    const prompt = guide.challenge + ' ' + scope
+    assignment.querySelector('.prompt').textContent = prompt
+    assignment.querySelector('textarea').hidden = true
+    assignment.querySelector('[role=status]').textContent = ''
+    const copy = assignment.querySelector('.copy-prompt')
+    copy.textContent = 'Copy prompt for ' + picker.value
+    copy.onclick = () => copyText(assignment, [
+      prompt, guide.test && 'Check the result. ' + guide.test,
+      'Aim for ' + tokens + ' tokens in total, including revisions. Give me something I can save and explain how to try it. Ask before deploying or spending money.'
+    ].filter(Boolean).join('\n\n'))
   }
 }
-slider.oninput = () => showBudget(true)
-picker.addEventListener('change', () => showBudget(false))
+slider.oninput = showBudget
+picker.addEventListener('change', showBudget)
 displayMode()
 if (legacy) history.replaceState(null, '', '#day-' + (legacy[2] || '01'))
 if (location.hash.startsWith('#day-')) {
